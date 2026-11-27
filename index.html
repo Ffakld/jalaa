@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a16">
-<meta name="jalaa-version" content="4.0">
+<meta name="jalaa-version" content="5.0">
 <title>جلاء ويب ستوديو</title>
-<meta name="description" content="نرفع جودة فيديوك إلى 4K ونجهّزه لتيك توك بضغطة وحدة، من جوالك وبدون رفع لأي سيرفر.">
-<!-- home-screen icon: iPhone shows the first letter of the title when there is no opaque apple-touch-icon -->
+<meta name="description" content="حسّن جودة فيديوك وارفعه إلى 4K وجهّزه لتيك توك، من جوالك وبدون رفع لأي سيرفر.">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -20,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
 <style>
-/* جلاء ويب ستوديو 4.0 — one press: Jalaa decides the best TikTok preparation for the clip, in the Jalaa (ALY) colours */
+/* جلاء ويب ستوديو 5.0 — the 4.0 look, with Jalaa Studio's tools: Enhance (light / medium / strong), Upscale to 4K,
+   Jalaa Max (always on) and a Lighter copy, all run by FFmpeg (ffmpeg.wasm) on the visitor's own device */
 :root {
   --bg: #121814; --bg2: #161d18; --surface: #1a221d; --raised: #212b25; --line: #2d3a31; --line2: #3a4a3f;
   --fg: #ece3d2; --dim: #a3a28d; --faint: #7d7e6c;
@@ -42,7 +42,7 @@
   --glow: rgba(111, 82, 58, .08); color-scheme: light }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); background-image: radial-gradient(900px 420px at 85% -10%, var(--glow), transparent 70%); background-repeat: no-repeat;
   color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.65; min-height: 100dvh; }
 img { max-width: 100%; }
@@ -58,6 +58,9 @@ svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none;
 .brand img { width: 42px; height: 42px; border-radius: 11px; }
 .brand b { display: block; font-family: var(--f-display); font-size: 1.2rem; line-height: 1.1; }
 .brand small { display: block; font-size: .66rem; letter-spacing: .22em; color: var(--copper); font-weight: 600; direction: ltr; text-align: right; }
+.topnav { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; justify-content: flex-end; }
+.topnav a { color: var(--dim); text-decoration: none; font-weight: 600; font-size: .88rem; }
+.topnav a:hover { color: var(--fg); }
 .chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line2); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
 .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 
@@ -67,7 +70,7 @@ svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none;
 .pill svg.i { width: 15px; height: 15px; }
 h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.18; margin: 14px 0 0; text-wrap: balance; }
 h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--copper)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { color: var(--dim); max-width: 580px; margin: 12px 0 0; }
+.lead { color: var(--dim); max-width: 600px; margin: 12px 0 0; }
 .trust { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 16px 18px; max-width: 300px; }
 .trust b { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
 .trust b svg { color: var(--ok); }
@@ -83,7 +86,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), va
 .steps li.done span { border-color: color-mix(in srgb, var(--ok) 60%, var(--line2)); color: var(--ok); }
 
 /* layout */
-.studio { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
 .col { display: grid; gap: 16px; min-width: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-width: 0; }
 .card h2, .card h3 { margin: 0; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
@@ -109,6 +112,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), va
 .note.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
 .note.ok b { color: var(--ok); }
 .note.err { border-color: color-mix(in srgb, var(--danger) 50%, var(--line)); color: var(--danger); }
+.note.err b { color: var(--danger); }
 
 /* source */
 .media { position: relative; border-radius: 14px; overflow: hidden; background: #0c100d; width: 100%; margin-inline: auto; aspect-ratio: 16 / 9; }
@@ -117,12 +121,13 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), va
 .filehead .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; text-align: right; min-width: 0; flex: 1; }
 .btn { appearance: none; border: 1px solid var(--line2); background: var(--raised); color: var(--fg); font-weight: 600; border-radius: 12px; padding: 10px 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; }
 .btn:hover { border-color: var(--accent); }
-.btn:focus-visible, .switch:focus-within, .drop:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .tgl:focus-within, .drop:focus-visible, .link:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); width: 100%; padding: 14px 18px; font-size: 1.02rem; }
 .btn.primary:hover { filter: brightness(1.06); }
 .btn.big { padding: 17px 18px; font-size: 1.15rem; font-family: var(--f-display); border-radius: 14px; }
 .btn.sm { padding: 7px 12px; font-size: .86rem; border-radius: 10px; }
 .btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--line2)); background: transparent; }
 .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .fact { border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 9px 12px; min-width: 0; }
@@ -133,24 +138,41 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), va
 .fact.good b { color: var(--ok); }
 .notes { display: grid; gap: 8px; margin-top: 10px; }
 
-/* plan */
+/* verdict */
 .verdict { display: grid; gap: 4px; margin-top: 14px; padding: 13px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--raised); }
 .verdict .badge { justify-self: start; font-size: .72rem; font-weight: 700; letter-spacing: .02em; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 2px 10px; }
-.verdict b { font-family: var(--f-display); font-size: 1.08rem; line-height: 1.4; }
+.verdict.bad .badge { background: var(--warn); }
+.verdict b { font-family: var(--f-display); font-size: 1.05rem; line-height: 1.4; }
 .verdict small { color: var(--dim); font-size: .82rem; }
-.plan { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 7px; }
-.plan li { display: flex; gap: 9px; align-items: flex-start; font-size: .88rem; color: var(--dim); }
-.plan li svg { color: var(--ok); margin-top: 3px; width: 16px; height: 16px; }
-.plan li.warn svg { color: var(--warn); }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: var(--bg2); position: relative; }
-.switch b { display: block; font-size: .93rem; }
-.switch small { color: var(--dim); font-size: .8rem; display: block; }
-.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.issues { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 7px; }
+.issues li { display: grid; gap: 2px; font-size: .84rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 7px; }
+.issues li b { color: var(--fg); font-weight: 600; }
+
+/* tools */
+.tools { display: grid; gap: 10px; margin-top: 14px; }
+.tool { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; border: 1px solid var(--line); background: var(--bg2); border-radius: 14px; padding: 12px 13px; transition: border-color .15s; }
+.tool.on { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.tool .tico { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line2); background: var(--raised); display: grid; place-items: center; color: var(--faint); }
+.tool.on .tico { color: var(--accent); }
+.tool .ttl { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tool h3 { font-size: .95rem; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.tool p { margin: 4px 0 0; color: var(--dim); font-size: .82rem; }
+.tag { font-size: .68rem; font-weight: 700; border: 1px solid var(--line2); color: var(--copper); border-radius: 999px; padding: 1px 8px; }
+.always { font-size: .74rem; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.hint { display: flex; gap: 7px; align-items: flex-start; font-size: .8rem !important; color: var(--faint) !important; }
+.hint svg.i { width: 14px; height: 14px; margin-top: 3px; color: var(--copper); }
+.hint b { color: var(--accent); direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+.tgl { position: relative; display: inline-flex; cursor: pointer; flex: none; border-radius: 13px; }
+.tgl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .track { flex: none; width: 44px; height: 25px; border-radius: 13px; background: var(--raised); border: 1px solid var(--line2); position: relative; transition: background .15s; }
 .track::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--dim); transition: inset-inline-start .15s, background .15s; }
-.switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
-.switch input:checked + .track::after { inset-inline-start: 22px; background: var(--on-accent); }
-.switch:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.tgl input:checked + .track { background: var(--accent); border-color: var(--accent); }
+.tgl input:checked + .track::after { inset-inline-start: 22px; background: var(--on-accent); }
+.tgl:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.seg { display: flex; gap: 4px; padding: 3px; margin-top: 10px; border: 1px solid var(--line2); background: var(--surface); border-radius: 11px; }
+.seg button { flex: 1; appearance: none; border: 0; background: none; color: var(--dim); font-weight: 600; font-size: .86rem; border-radius: 8px; padding: 6px 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button[aria-checked="true"], .seg button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
 .outline { margin: 12px 0 0; text-align: center; border: 1px solid var(--line); background: var(--bg2); border-radius: 11px; padding: 8px; font-size: .84rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .outline b { color: var(--accent); direction: ltr; unicode-bidi: isolate; }
 .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line2); border-top-color: var(--accent); animation: spin .8s linear infinite; display: inline-block; vertical-align: -3px; margin-inline-end: 8px; }
@@ -164,47 +186,73 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), va
 .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--copper), var(--accent)); transition: width .25s; }
 .prog p { margin: 8px 0 0; }
 .prog .clock { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .8rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.runsteps { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.runsteps li { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.runsteps li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line2); }
+.runsteps li.doing { color: var(--fg); border-color: var(--accent); }
+.runsteps li.doing::before { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+.runsteps li.done { color: var(--ok); }
+.runsteps li.done::before { background: var(--ok); }
+.runsteps li.skip { text-decoration: line-through; opacity: .6; }
+@keyframes pulse { 50% { opacity: .3; } }
 .actions { display: grid; gap: 8px; margin-top: 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .link { appearance: none; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: .86rem; padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .link svg.i { width: 15px; height: 15px; }
 .link:hover { text-decoration: underline; }
-.howto { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); padding: 11px 14px; }
-.howto summary { cursor: pointer; font-weight: 700; font-size: .92rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-.howto summary::-webkit-details-marker { display: none; }
-.howto summary::after { content: "+"; color: var(--dim); }
-.howto[open] summary::after { content: "–"; }
-.howto ol { margin: 8px 0 0; padding-inline-start: 20px; color: var(--dim); display: grid; gap: 5px; font-size: .86rem; }
+.link.danger { color: var(--danger); }
+.extra-file { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 10px 12px; }
+.extra-file b { display: block; font-size: .9rem; }
+.extra-file small { color: var(--dim); font-size: .8rem; }
 
 /* compare */
-.compare { position: relative; border-radius: 14px; overflow: hidden; background: #0c100d; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; width: 100%; margin-inline: auto; }
+.compare { position: relative; border-radius: 14px; overflow: hidden; background: #0c100d; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; width: 100%; margin-inline: auto; aspect-ratio: 16 / 9; }
 .compare video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; background: #0c100d; transform-origin: 0 0; }
 .compare .after { position: absolute; inset: 0; width: 100%; height: 100%; }
 .compare .line { position: absolute; top: 0; bottom: 0; width: 2px; background: #ece3d2; left: 50%; pointer-events: none; transform: translateX(-1px); }
 .compare .knob { position: absolute; top: 50%; width: 34px; height: 34px; border-radius: 50%; background: #ece3d2; color: #1a221d; transform: translate(-50%, -50%); left: 50%; display: grid; place-items: center; pointer-events: none; }
-.compare .tag { position: absolute; top: 10px; font-size: .74rem; font-weight: 600; background: rgba(18, 24, 20, .8); color: #ece3d2; padding: 3px 10px; border-radius: 999px; }
+.compare .tag { position: absolute; top: 10px; font-size: .74rem; font-weight: 600; background: rgba(18, 24, 20, .8); color: #ece3d2; padding: 3px 10px; border-radius: 999px; border: 0; }
 .compare .tag.l { left: 10px; } .compare .tag.r { right: 10px; color: #d8c6a7; }
 .compare .zoomtag { position: absolute; bottom: 10px; left: 10px; font-size: .74rem; font-weight: 600; background: rgba(18, 24, 20, .8); color: #ece3d2; padding: 3px 10px; border-radius: 999px; pointer-events: none; }
 .compare.zoomed { cursor: crosshair; }
 .compare.single { cursor: default; }
-.compare.single .line, .compare.single .knob, .compare.single .tag.l, .compare.single #cmpSrc { display: none; }
+.compare.single .line, .compare.single .knob, .compare.single .tag.l, .compare.single #cmpA { display: none; }
 .player { display: flex; align-items: center; gap: 10px; margin: 10px auto 0; direction: ltr; width: 100%; }
 .player .btn.sm { padding: 8px 10px; flex: none; }
 .player input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); height: 28px; }
 .player .time { flex: none; font-size: .8rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
 /* cover */
 .cover video { width: 100%; max-height: 320px; border-radius: 12px; background: #0c100d; display: block; }
 .cover input[type=range] { width: 100%; margin: 10px 0 4px; accent-color: var(--accent); }
 .row3 { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; margin-top: 6px; }
 
+/* upload to TikTok */
+.upload { margin-top: 18px; }
+.upload .uphead { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.upload .uphead h2 { font-family: var(--f-display); font-size: 1.35rem; }
+.upload .uphead p { margin: 4px 0 0; }
+.upload .seg { margin-top: 0; min-width: 300px; }
+.upsteps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; counter-reset: s; }
+.upsteps li { counter-increment: s; display: flex; gap: 11px; align-items: flex-start; border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 11px 13px; font-size: .88rem; color: var(--dim); }
+.upsteps li::before { content: counter(s, decimal-leading-zero); flex: none; font-family: var(--f-display); font-weight: 700; font-size: .85rem; color: var(--accent); direction: ltr; min-width: 22px; }
+.upsteps li b { color: var(--fg); }
+.upfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 14px; }
+.upfoot .btn.primary { width: auto; }
+
 details.card summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 details.card summary::-webkit-details-marker { display: none; }
 details.card summary::after { content: "+"; color: var(--dim); font-size: 1.2rem; }
 details.card[open] summary::after { content: "–"; }
 details.card ol { margin: 10px 0 0; padding-inline-start: 20px; color: var(--dim); display: grid; gap: 6px; font-size: .9rem; }
-.lic { display: grid; gap: 8px; margin-top: 10px; direction: ltr; text-align: left; color: var(--dim); font-size: .82rem; }
-.lic p { margin: 0; } .lic a { color: var(--accent); }
+.lic { display: grid; gap: 10px; margin-top: 12px; }
+.lic .item { border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 10px 12px; }
+.lic .item .h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lic .item b { font-size: .9rem; direction: ltr; unicode-bidi: isolate; }
+.lic .item .lc { font-size: .72rem; font-weight: 700; color: var(--copper); direction: ltr; }
+.lic .item p { margin: 3px 0 0; color: var(--dim); font-size: .82rem; }
+.lic .item a { color: var(--accent); font-size: .78rem; direction: ltr; display: inline-block; word-break: break-all; }
 .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; align-items: start; }
 footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--faint); font-size: .8rem; }
 
@@ -214,16 +262,21 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
   .studio { grid-template-columns: 1fr; }
   .studio aside { order: -1; }
   .extras { grid-template-columns: 1fr; }
+  .upsteps { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  .trust { display: none; }   /* the same promise is in the picker's perks: keep the picker above the fold on phones */
+  .trust { display: none; }
+  .topnav a { display: none; }
   .hero { padding-bottom: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .perks { grid-template-columns: 1fr; }
   .drop { padding: 40px 14px; }
   .card { padding: 15px; border-radius: 16px; }
+  .upload .seg { min-width: 0; width: 100%; }
+  .upfoot { grid-template-columns: 1fr; }
+  .upfoot .btn.primary { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -231,8 +284,10 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M20 16.5A3.5 3.5 0 0 1 16.5 20h-9A3.5 3.5 0 0 1 4 16.5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
@@ -241,9 +296,13 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M17 10l4 4M21 10l-4 4"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 9.5a3 3 0 0 1 3-2"/></symbol>
   <symbol id="i-4k" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9v3.5h3M9.5 9v6M13.5 9v6M17 9l-3 3 3 3"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 5-12 12v4"/><path d="M8 16h6c3.5 0 6-5 6-12"/><path d="M11 12h5"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8.5 8.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -255,26 +314,31 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
       <img src="logo.png" alt="">
       <div><b>جلاء</b><small>WEB STUDIO</small></div>
     </div>
-    <span class="chip"><span class="dot"></span>مجاني · بدون حساب</span>
+    <nav class="topnav">
+      <a href="#studioTop">الاستوديو</a>
+      <a href="#upload">الرفع إلى TikTok</a>
+      <span class="chip"><span class="dot"></span>مجاني · بدون حساب</span>
+    </nav>
   </header>
 
   <section class="hero">
     <div>
       <span class="pill"><svg class="i"><use href="#i-phone"/></svg>من جوالك إلى TikTok</span>
-      <h1>نرفع جودة فيديوك<br>إلى <em>4K</em> بضغطة وحدة.</h1>
-      <p class="lead">اختر المقطع واضغط «ابدأ». جلاء ينظّف التشويش، ويوضّح التفاصيل، ويرفع الدقة إلى 4K، ويجهّز الملف لتيك توك بأعلى جودة. وإذا كان مقطعك 4K أصلي من الآيفون، نحافظ عليه كما هو بدون أي فقدان.</p>
+      <h1>نرفع جودة فيديوك<br>إلى <em>4K</em> ونجهّزه لتيك توك.</h1>
+      <p class="lead">اختر المقطع، وحدّد الأدوات اللي تبيها: تحسين الجودة (خفيف، متوسط، قوي)، والترقية إلى 4K، ونسخة أخف. وجلاء Max يصدّر لك ملف MP4 جاهز لتيك توك بأعلى جودة، حتى 4K و60 إطار، ومع HDR إذا كان مقطعك وجهازك يدعمونه.</p>
     </div>
     <div class="trust">
       <b><svg class="i"><use href="#i-shield"/></svg>معالجة على جهازك</b>
-      <p>الفيديو ما يطلع من جوالك أبدًا، ولا يُرفع لأي سيرفر.</p>
+      <p>الفيديو ما يطلع من جوالك أبدًا، ولا يُرفع لأي سيرفر. كل المعالجة داخل المتصفح.</p>
     </div>
   </section>
 
   <ol class="steps" id="steps" aria-label="الخطوات">
     <li data-step="1" class="on"><span>1</span>الفيديو</li>
-    <li data-step="2"><span>2</span>التجهيز</li>
+    <li data-step="2"><span>2</span>الأدوات والتصدير</li>
     <li data-step="3"><span>3</span>الحفظ والرفع</li>
   </ol>
+  <span id="studioTop"></span>
 
   <!-- step 1: pick -->
   <section class="card pick" id="pickCard">
@@ -285,10 +349,11 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
     </label>
     <input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv" hidden>
     <ul class="perks">
-      <li><svg class="i"><use href="#i-spark"/></svg><span><b>ضغطة وحدة</b>جلاء يختار أفضل تجهيز لمقطعك.</span></li>
-      <li><svg class="i"><use href="#i-4k"/></svg><span><b>رفع الجودة إلى 4K</b>تنظيف وتوضيح وإطارات ثابتة.</span></li>
+      <li><svg class="i"><use href="#i-lens"/></svg><span><b>تحسين بثلاث درجات</b>خفيف أو متوسط أو قوي، بدون هالات.</span></li>
+      <li><svg class="i"><use href="#i-4k"/></svg><span><b>ترقية إلى 4K</b>حتى 60 إطار، وHDR إذا أمكن.</span></li>
       <li><svg class="i"><use href="#i-shield"/></svg><span><b>بدون سيرفر</b>كل شيء داخل جهازك.</span></li>
     </ul>
+    <p class="note" style="margin: 12px 0 0;"><b>أول مرة؟</b> جرّب مقطع قصير من 10 إلى 15 ثانية عشان تعرف سرعة جهازك. أول تشغيل يحمّل محرك الفيديو (حوالي 32 MB) مرة وحدة بس.</p>
     <p class="note" id="iosNote" hidden style="margin: 12px 0 0;">على الآيفون: اختر الفيديو من <b>تصفّح / الملفات</b> وليس من <b>مكتبة الصور</b>، لأن مكتبة الصور تحوّل المقطع قبل ما يوصل للموقع وممكن يضيع منه HEVC و 60 إطار. لحفظه في الملفات: من تطبيق الصور اضغط مشاركة ← حفظ في الملفات.</p>
   </section>
 
@@ -306,16 +371,18 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
         <div class="notes" id="srcNotes"></div>
       </section>
 
-      <section class="card" id="resultCard" hidden>
-        <h3 id="resultTitle">قبل وبعد</h3>
-        <p class="muted" id="resultHelp" style="margin: 4px 0 12px;">شغّل الفيديو واسحب الخط يمين ويسار عشان تشوف الفرق. للزوم: عجلة الماوس، أو إصبعين على الجوال. دبل كليك يرجّع الحجم.</p>
-        <!-- live comparison: the original and the result play together, the line wipes between them -->
+      <section class="card" id="cmpCard" hidden>
+        <div class="cardhead">
+          <h3 id="cmpTitle">قبل وبعد</h3>
+          <span class="muted" id="cmpBadge"></span>
+        </div>
+        <p class="muted" id="cmpHelp" style="margin: 4px 0 12px;"></p>
         <div class="compare" id="compare">
-          <video id="cmpSrc" playsinline muted preload="auto"></video>
-          <video id="outVideo" class="after" playsinline preload="auto"></video>
+          <video id="cmpA" playsinline muted preload="auto"></video>
+          <video id="cmpB" class="after" playsinline preload="auto"></video>
           <span class="line" id="cmpLine"></span>
           <span class="knob" id="cmpKnob"><svg class="i" style="width:16px;height:16px"><use href="#i-swap"/></svg></span>
-          <span class="tag l">الأصل</span><span class="tag r">جلاء</span><span class="zoomtag" id="zoomTag" hidden>100%</span>
+          <span class="tag l" id="tagA">قبل</span><span class="tag r" id="tagB">بعد</span><span class="zoomtag" id="zoomTag" hidden>100%</span>
         </div>
         <div class="player">
           <button class="btn sm" id="cmpPlay" aria-label="تشغيل"><svg class="i"><use href="#i-play"/></svg></button>
@@ -326,29 +393,71 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
         </div>
         <p class="note ok" id="keepNote" hidden style="margin: 12px 0 0;"></p>
         <div class="facts" id="outFacts"></div>
+        <div class="notes" id="outNotes"></div>
       </section>
     </div>
 
     <aside class="col">
-      <section class="card" id="planCard">
-        <h2><span class="num">2</span>خطة جلاء لمقطعك</h2>
+      <section class="card" id="toolsCard">
+        <h2><span class="num">2</span>الأدوات</h2>
         <div class="verdict" id="verdict"></div>
-        <ul class="plan" id="planList"></ul>
-        <label class="switch" id="enhRow" hidden>
-          <span><b>تحسين ورفع الدقة</b><small id="enhHint"></small></span>
-          <input type="checkbox" id="enh"><span class="track" aria-hidden="true"></span>
-        </label>
+        <ul class="issues" id="issues" hidden></ul>
+
+        <div class="tools" id="tools" hidden>
+          <div class="tool" id="toolEnh">
+            <span class="tico"><svg class="i"><use href="#i-lens"/></svg></span>
+            <div>
+              <div class="ttl"><h3>١ · تحسين الجودة</h3><label class="tgl"><input type="checkbox" id="tEnh" aria-label="تحسين الجودة"><span class="track" aria-hidden="true"></span></label></div>
+              <p>ينظّف التشويش وآثار الضغط، وبعدها يبرز التفاصيل الحقيقية بشحذ ذكي بدون هالات ولا مبالغة. يحافظ على الدقة والإطارات والتوقيت والصوت.</p>
+              <div class="seg" id="strength" role="radiogroup" aria-label="قوة التحسين">
+                <button type="button" role="radio" data-strength="light" aria-checked="false">خفيف</button>
+                <button type="button" role="radio" data-strength="medium" aria-checked="true">متوسط</button>
+                <button type="button" role="radio" data-strength="strong" aria-checked="false">قوي</button>
+              </div>
+              <p class="hint" id="enhHint" hidden></p>
+            </div>
+          </div>
+          <div class="tool" id="toolUp">
+            <span class="tico"><svg class="i"><use href="#i-4k"/></svg></span>
+            <div>
+              <div class="ttl"><h3>٢ · الترقية إلى 4K <span class="tag">اختياري</span></h3><label class="tgl"><input type="checkbox" id="tUp" aria-label="الترقية إلى 4K"><span class="track" aria-hidden="true"></span></label></div>
+              <p>تكبير عالي الجودة (Lanczos) مع شحذ خفيف، والإطارات تبقى حتى 60.</p>
+              <p class="hint"><svg class="i"><use href="#i-info"/></svg><span>الترقية تخلي الفيديو أكبر وأوضح، بس ما تخترع تفاصيل حقيقية جديدة. وهي أبطأ بكثير وتطلع ملف أكبر.</span></p>
+              <p class="hint" id="upHint" hidden></p>
+            </div>
+          </div>
+          <div class="tool on">
+            <span class="tico"><svg class="i"><use href="#i-spark"/></svg></span>
+            <div>
+              <div class="ttl"><h3>٣ · جلاء Max <span class="tag">التصدير الأساسي</span></h3><span class="always">دائمًا</span></div>
+              <p>ملف MP4 جاهز لتيك توك بجودة عالية: يحافظ على دقة المصدر (أو الدقة بعد الترقية) حتى 4K، والإطارات حتى 60، وHDR لما يدعمه جهازك والمصدر.</p>
+              <p class="hint" id="maxHint"></p>
+            </div>
+          </div>
+          <div class="tool" id="toolLight">
+            <span class="tico"><svg class="i"><use href="#i-feather"/></svg></span>
+            <div>
+              <div class="ttl"><h3>٤ · نسخة أخف</h3><label class="tgl"><input type="checkbox" id="tLight" aria-label="نسخة أخف"><span class="track" aria-hidden="true"></span></label></div>
+              <p>يصنع نسخة إضافية مضغوطة بأفضل جودة بصرية ممكنة. نقارن حجمها بالأصل، وإذا ما كانت أصغر نرفضها ونحذفها.</p>
+            </div>
+          </div>
+        </div>
+
         <p class="outline" id="outLine" hidden></p>
         <div class="prog" id="prog" hidden>
           <div class="head"><b id="stage">—</b><span id="pct">0%</span></div>
           <div class="bar"><i id="bar"></i></div>
           <div class="clock"><span id="elapsed">0:00</span><span id="left"></span></div>
+          <ol class="runsteps" id="runsteps"></ol>
           <p class="muted" id="status"></p>
         </div>
         <div class="actions">
-          <button class="btn primary big" id="go" disabled><svg class="i"><use href="#i-spark"/></svg>ابدأ</button>
+          <button class="btn primary big" id="go" disabled><svg class="i"><use href="#i-spark"/></svg>ابدأ التصدير بجلاء Max</button>
+          <button class="btn" id="previewBtn" disabled><svg class="i"><use href="#i-play"/></svg>عاين ثواني قبل التصدير</button>
           <button class="btn ghost" id="cancel" hidden>إلغاء</button>
         </div>
+        <p class="faint" id="keepOpen" style="margin: 10px 0 0; text-align: center;">خلّ الصفحة مفتوحة ولا تحدّثها أثناء المعالجة.</p>
+        <p class="note ok" id="notice" hidden style="margin: 12px 0 0;"></p>
         <p class="note err" id="msg" hidden style="margin: 12px 0 0;"></p>
       </section>
 
@@ -359,15 +468,14 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
           <button class="btn primary big" id="save"><svg class="i"><use href="#i-save"/></svg>حفظ الفيديو</button>
           <a class="btn" id="tiktok" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>فتح TikTok Studio</a>
         </div>
+        <div id="lightBox"></div>
         <p class="muted" id="saveMsg" hidden style="margin: 10px 0 0;"></p>
-        <details class="howto" id="howto" open>
-          <summary>طريقة الرفع بأعلى جودة</summary>
-          <ol id="howtoList"></ol>
-        </details>
         <div class="links">
+          <a class="link" href="#upload"><svg class="i"><use href="#i-send"/></svg>طريقة الرفع خطوة بخطوة</a>
           <button class="link" id="coverBtn"><svg class="i"><use href="#i-image"/></svg>صورة غلاف JPG</button>
           <button class="link" id="reportBtn"><svg class="i"><use href="#i-copy"/></svg>نسخ تقرير التجهيز</button>
           <button class="link" id="again"><svg class="i"><use href="#i-plus"/></svg>فيديو جديد</button>
+          <button class="link danger" id="closeResult"><svg class="i"><use href="#i-trash"/></svg>إغلاق النتيجة وحذف الملف المؤقت</button>
         </div>
       </section>
 
@@ -386,65 +494,423 @@ footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
     </aside>
   </div>
 
+  <!-- upload to TikTok -->
+  <section class="card upload" id="upload">
+    <div class="uphead">
+      <div>
+        <h2><svg class="i"><use href="#i-send"/></svg>الرفع إلى TikTok</h2>
+        <p class="muted">احفظ ملف جلاء، وبعدها ارفعه يدويًا من المتصفح عن طريق TikTok Studio.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="اختر جهازك" id="upTabs">
+        <button type="button" role="tab" data-tab="iphone" aria-selected="true"><svg class="i"><use href="#i-phone"/></svg>آيفون</button>
+        <button type="button" role="tab" data-tab="android" aria-selected="false"><svg class="i"><use href="#i-phone"/></svg>أندرويد</button>
+        <button type="button" role="tab" data-tab="pc" aria-selected="false"><svg class="i"><use href="#i-laptop"/></svg>الكمبيوتر</button>
+      </div>
+    </div>
+    <ol class="upsteps" id="upSteps" role="tabpanel"></ol>
+    <div class="upfoot">
+      <p class="note" style="margin: 0;"><b>ملاحظة:</b> تيك توك يعيد معالجة كل فيديو بعد الرفع، فممكن تختلف الجودة اللي تشوفها في التطبيق عن ملفك حتى لو كان 4K. هذا من جهة تيك توك وليس من ملفك. راجع المقطع على أكثر من جهاز بعد دقائق من النشر.</p>
+      <a class="btn primary big" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>افتح TikTok Studio</a>
+    </div>
+  </section>
+
   <div class="extras">
     <details class="card">
       <summary>كيف جلاء يرفع جودة فيديوك؟</summary>
       <ol>
-        <li>ننظّف التشويش وآثار الضغط إطار بإطار، عشان ضغط تيك توك يصرف جودته على التفاصيل بدل التشويش.</li>
-        <li>نرفع الدقة إلى 4K ونوضّح الحواف والتفاصيل بدون هالات، فالمقطع يطلع أحدّ بعد ما يضغطه تيك توك.</li>
-        <li>نرمّزه بجودة عالية جدًا (مثل CRF 18) بإطارات ثابتة وألوان BT.709 مضبوطة، وصوت AAC ستيريو 48 kHz.</li>
-        <li>إذا كان مقطعك 4K أصلي من الآيفون نحافظ على صورته كما هي، لأن أي إعادة ضغط تضيّع تفاصيل. ونشيل البيانات الزايدة، فيوصل لتيك توك ملف MP4 نظيف.</li>
+        <li><b>تحسين الجودة:</b> فلتر <span dir="ltr">hqdn3d</span> ينظّف التشويش وآثار الضغط، وبعده شحذ <span dir="ltr">CAS</span> يتكيّف مع التباين فيوضّح التفاصيل بدون هالات. القوة: خفيف أو متوسط أو قوي.</li>
+        <li><b>الترقية إلى 4K:</b> تكبير <span dir="ltr">Lanczos</span> عالي الجودة حتى 3840×2160 (أو 2160×3840 للعمودي) مع شحذ خفيف بعده.</li>
+        <li><b>جلاء Max:</b> ترميز <span dir="ltr">H.264 (x264)</span> بجودة عالية جدًا (<span dir="ltr">CRF 17</span>)، أو <span dir="ltr">H.265 10-bit (x265)</span> عشان يبقى HDR لما يدعمه الجهاز. الإطارات حتى 60، والصوت AAC.</li>
+        <li><b>بدون أدوات؟</b> إذا طفّيت التحسين والترقية ومقطعك أصلًا H.264 أو HEVC، نحافظ على صورته كما هي بدون أي إعادة ضغط، ونجهّز الملف لتيك توك فقط.</li>
+        <li><b>الخصوصية:</b> نشيل بيانات الموقع والتاريخ من الملف الناتج، وكل شيء يصير داخل متصفحك.</li>
       </ol>
     </details>
-    <details class="card">
-      <summary>التراخيص والمكونات</summary>
+    <details class="card" id="licenses">
+      <summary>التراخيص والأدوات المفتوحة</summary>
+      <p class="muted" style="margin: 10px 0 0;">جلاء يعمل بفضل هذه المشاريع المفتوحة المصدر. كلها تعمل على جهازك؛ لا نرسل الفيديو لأي خدمة.</p>
       <div class="lic">
-        <p><b>Jalaa Web Studio — third-party notices</b></p>
-        <p>Media library: <b>Mediabunny 1.65.0</b> by Vanilagy and contributors, Mozilla Public License 2.0 (MPL-2.0), loaded unmodified from
-          <a href="https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.0.tgz" target="_blank" rel="noopener">registry.npmjs.org/mediabunny/-/mediabunny-1.65.0.tgz</a> ·
-          <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">github.com/Vanilagy/mediabunny</a> ·
-          <a href="https://www.mozilla.org/MPL/2.0/" target="_blank" rel="noopener">mozilla.org/MPL/2.0</a>.</p>
-        <p>Fonts: <b>IBM Plex Sans Arabic</b> and <b>Readex Pro</b>, SIL Open Font License 1.1, served by Google Fonts.</p>
-        <p>Decoding and encoding use the browser's own WebCodecs. Cleaning, detail, upscaling and HDR-to-SDR tone mapping are Jalaa's own WebGL2 shaders. No AI model, FFmpeg, external processing service or upload is used.</p>
+        <div class="item"><div class="h"><b>ffmpeg.wasm (@ffmpeg/ffmpeg)</b><span class="lc">MIT</span></div><p>يشغّل محرك الفيديو داخل المتصفح عبر WebAssembly.</p><a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">github.com/ffmpegwasm/ffmpeg.wasm</a></div>
+        <div class="item"><div class="h"><b>@ffmpeg/core</b><span class="lc">GPL-2.0-or-later</span></div><p>نسخة FFmpeg المبنية للويب، تتضمن مكتبات بترخيص GPL، لذا تُوزّع بموجب GPL. الشيفرة المصدرية متاحة في الرابط.</p><a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">github.com/ffmpegwasm/ffmpeg.wasm</a></div>
+        <div class="item"><div class="h"><b>FFmpeg</b><span class="lc">LGPL-2.1+ / GPL-2.0+</span></div><p>مكتبة معالجة الوسائط: فك الترميز، فلاتر hqdn3d وcas وscale (Lanczos)، وكتابة MP4.</p><a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener">ffmpeg.org/legal.html</a></div>
+        <div class="item"><div class="h"><b>x264</b><span class="lc">GPL-2.0-or-later</span></div><p>ترميز H.264 لتصدير جلاء Max والنسخة الأخف.</p><a href="https://www.videolan.org/developers/x264.html" target="_blank" rel="noopener">videolan.org/developers/x264.html</a></div>
+        <div class="item"><div class="h"><b>x265</b><span class="lc">GPL-2.0-or-later</span></div><p>ترميز H.265 للحفاظ على HDR عندما يكون متاحًا.</p><a href="https://www.videolan.org/developers/x265.html" target="_blank" rel="noopener">videolan.org/developers/x265.html</a></div>
+        <div class="item"><div class="h"><b>IBM Plex Sans Arabic · Readex Pro</b><span class="lc">SIL OFL 1.1</span></div><p>خطوط الموقع، من Google Fonts.</p><a href="https://github.com/IBM/plex" target="_blank" rel="noopener">github.com/IBM/plex</a></div>
       </div>
+      <p class="faint" style="margin: 10px 0 0;">شعار جلاء وتصميم الموقع ونصوصه ملك لجلاء Studio. «TikTok» علامة تجارية لمالكها، ولا يرتبط جلاء به.</p>
     </details>
   </div>
 
-  <footer><span>جلاء ويب ستوديو 4.0</span><span>الفيديو ما يغادر جهازك</span></footer>
+  <footer><span>جلاء ويب ستوديو 5.0</span><span>الفيديو ما يغادر جهازك</span></footer>
 </div>
 
 <script type="module">
-import { Input, Output, Conversion, BlobSource, BufferTarget, StreamTarget, Mp4OutputFormat, ALL_FORMATS, canEncodeVideo, canEncodeAudio, Quality,
-  VideoSample, VideoSampleSink, VideoSampleSource, EncodedPacketSink, EncodedAudioPacketSource, AudioSampleSink, AudioSampleSource }
-  from "https://cdn.jsdelivr.net/npm/mediabunny@1.65.0/dist/bundles/mediabunny.min.mjs";
+import { FFmpeg } from "./vendor/ffmpeg/index.js";
 
-const VERSION = "4.0";
+const VERSION = "5.0";
 const ENCODER_TAG = `Jalaa Web Studio ${VERSION}`;
 const $ = (id) => document.getElementById(id);
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const IS_MOBILE = IS_IOS || IS_ANDROID || /Mobi/i.test(navigator.userAgent);
-// phones work on frames of at most this long edge while cleaning: full-res 4K textures are what makes iOS Safari kill the tab
-const MOBILE_ENHANCE_LONG_EDGE = 1920;
-// «تحسين ورفع الدقة» goes up to 4K (short side / long side cap). Phones clean at ≤1920 and only the final upscale and
-// detail passes run at 4K, which keeps them inside memory
-const UPSCALE = { short: 2160, long: 3840 };
-const AUDIO_RATE = 48000, AUDIO_BITRATE = 256e3;
-
-let file = null, info = null, plan = null, result = null, busy = false, conversion = null, wakeLock = null, lastJob = null;
-// can this browser encode exactly the audio we write (AAC-LC stereo 48 kHz)? Some builds decode AAC but cannot encode it
-let aacOk = true;
-canEncodeAudio("aac", { numberOfChannels: 2, sampleRate: AUDIO_RATE, quality: new Quality({ bitrate: AUDIO_BITRATE }) })
-  .then((ok) => { aacOk = !!ok; if (info && !busy) refreshPlan(); }).catch(() => { aacOk = false; });
 if (IS_IOS) $("iosNote").hidden = false;
 
-// ---------------------------------------------------------------- steps and picking
+// ================================================================ the engine: ffmpeg.wasm, served by this site itself
+// engine/ffmpeg-core.wasm is ~32 MB: downloaded once with a visible progress bar, then kept for the whole visit
+
+const WASM_BYTES = 32232419;
+const abs = (p) => new URL(p, location.href).href;
+let ff = null, loading = null, caps = null, wasmBlobUrl = null, logSink = null, mounted = null;
+
+async function fetchWasm(onBytes) {
+  if (wasmBlobUrl) return wasmBlobUrl;
+  const res = await fetch(abs("engine/ffmpeg-core.wasm"));
+  if (!res.ok) throw new Error(`engine-load ${res.status}`);
+  const total = Math.max(+res.headers.get("content-length") || 0, WASM_BYTES);
+  const chunks = []; let got = 0;
+  if (res.body?.getReader) {
+    const reader = res.body.getReader();
+    for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.byteLength; onBytes?.(Math.min(1, got / total), got); }
+  } else chunks.push(new Uint8Array(await res.arrayBuffer()));
+  wasmBlobUrl = URL.createObjectURL(new Blob(chunks, { type: "application/wasm" }));
+  return wasmBlobUrl;
+}
+
+async function loadEngine(onBytes) {
+  if (ff?.loaded) return ff;
+  if (loading) return loading;
+  loading = (async () => {
+    const wasmURL = await fetchWasm(onBytes);
+    const inst = new FFmpeg();
+    inst.on("log", ({ message }) => logSink?.(message));
+    await inst.load({ coreURL: abs("engine/ffmpeg-core.js"), wasmURL });
+    ff = inst;
+    return inst;
+  })();
+  try { return await loading; } finally { loading = null; }
+}
+
+// run one ffmpeg command; returns { code, logs }
+async function run(args, onLine) {
+  const inst = await loadEngine();
+  const logs = [];
+  logSink = (m) => { logs.push(m); if (logs.length > 4000) logs.splice(0, 1000); onLine?.(m); };
+  try { return { code: await inst.exec(args), logs }; } finally { logSink = null; }
+}
+
+// stop everything at once (Cancel, or an engine that hangs); the next use reloads it from the kept copy
+function hardStop() {
+  try { ff?.terminate(); } catch {}
+  ff = null; loading = null; mounted = null; logSink = null;
+}
+
+async function runLimited(args, ms) {
+  let timer;
+  const limit = new Promise((r) => { timer = setTimeout(() => r({ code: -2, logs: [], timedOut: true }), ms); });
+  const res = await Promise.race([run(args), limit]);
+  clearTimeout(timer);
+  if (res.timedOut) { hardStop(); await loadEngine(); }
+  return res;
+}
+
+async function capabilities() {
+  if (caps) return caps;
+  const fl = (await run(["-hide_banner", "-filters"])).logs.join("\n");
+  const el = (await run(["-hide_banner", "-encoders"])).logs.join("\n");
+  caps = { cas: /\bcas\b/.test(fl), hqdn3d: /\bhqdn3d\b/.test(fl), unsharp: /\bunsharp\b/.test(fl),
+    x264: /libx264\b/.test(el), x265: /libx265\b/.test(el), aac: /\baac\b/.test(el), hdrEncode: null };
+  return caps;
+}
+
+// the picked file is read where it is (WORKERFS), never copied into the engine's memory when the browser allows it
+async function mountFile(f) {
+  const inst = await loadEngine();
+  if (mounted && mounted.file === f) return mounted.path;
+  await unmountFile();
+  try { await inst.createDir("/in"); } catch {}
+  const safe = new File([f], "source." + ((f.name || "").split(".").pop() || "mp4").replace(/[^a-z0-9]/gi, "").slice(0, 5).toLowerCase(), { type: f.type });
+  try { await inst.mount("WORKERFS", { files: [safe] }, "/in"); mounted = { file: f, path: `/in/${safe.name}`, mode: "worker" }; }
+  catch { await inst.writeFile("/source.bin", new Uint8Array(await f.arrayBuffer())); mounted = { file: f, path: "/source.bin", mode: "mem" }; }
+  return mounted.path;
+}
+async function unmountFile() {
+  if (!mounted || !ff) { mounted = null; return; }
+  try { mounted.mode === "worker" ? await ff.unmount("/in") : await ff.deleteFile(mounted.path); } catch {}
+  mounted = null;
+}
+async function readAndDelete(path) {
+  const inst = await loadEngine();
+  const data = await inst.readFile(path);
+  try { await inst.deleteFile(path); } catch {}
+  return data;
+}
+async function deleteIfExists(path) { if (ff) { try { await ff.deleteFile(path); } catch {} } }
+
+// HDR needs 10-bit HEVC. Some builds list x265 but hang on it, so a tiny sample is tried first with a time limit.
+async function checkHdrEncode(path) {
+  const c = await capabilities();
+  if (c.hdrEncode !== null) return c.hdrEncode;
+  if (!c.x265) return (c.hdrEncode = false);
+  const r = await runLimited(["-hide_banner", "-nostdin", "-y", "-t", "0.25", "-i", path, "-an", "-vf", "scale=128:-2",
+    "-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", "yuv420p10le", "-x265-params", "log-level=error", "/hdr-test.mp4"], 20000);
+  c.hdrEncode = r.code === 0;
+  if (!r.timedOut) await deleteIfExists("/hdr-test.mp4");
+  return c.hdrEncode;
+}
+
+// ================================================================ reading the clip (FFmpeg's own report of the input)
+
+const toSec = (h, m, s) => (+h) * 3600 + (+m) * 60 + parseFloat(s);
+function parseProbe(text) {
+  const info = { container: null, duration: 0, bitrate: null, video: null, audio: null, device: "" };
+  const inp = text.match(/Input #0, ([^,]+(?:,[^,\s']+)*), from/); if (inp) info.container = inp[1];
+  const d = text.match(/Duration: (\d+):(\d+):([\d.]+)/); if (d) info.duration = toSec(d[1], d[2], d[3]);
+  const br = text.match(/bitrate: (\d+) kb\/s/); if (br) info.bitrate = +br[1];
+  const model = text.match(/com\.apple\.quicktime\.model\s*:\s*(.+)/i), make = text.match(/com\.apple\.quicktime\.make\s*:\s*(.+)/i);
+  if (model) info.device = /iphone/i.test(model[1]) ? model[1].trim().replace(/iphone/i, "آيفون") : `${make ? make[1].trim() + " " : ""}${model[1].trim()}`;
+  const lines = text.split("\n");
+  const vLine = lines.find((l) => /Stream #0:\d+.*Video: /.test(l) && !/attached pic/.test(l));
+  if (vLine) {
+    const v = {};
+    const codec = vLine.match(/Video: ([\w-]+)(?: \(([^)]*)\))?/);
+    v.codec = codec ? codec[1] : "unknown";
+    const pf = vLine.match(/, (yuv[a-z0-9]+|yuvj[a-z0-9]+|nv12|nv21|p010le|gray[a-z0-9]*|rgb[a-z0-9]*|bgr[a-z0-9]*)(\(([^)]*)\))?/);
+    v.pixfmt = pf ? pf[1] : null;
+    const colorBits = pf && pf[3] ? pf[3] : "";
+    const res = vLine.match(/, (\d{2,5})x(\d{2,5})/); if (res) { v.width = +res[1]; v.height = +res[2]; }
+    const fps = vLine.match(/([\d.]+) fps/), tbr = vLine.match(/([\d.]+k?) tbr/);
+    v.fps = fps ? parseFloat(fps[1]) : (tbr && !/k/.test(tbr[1]) ? parseFloat(tbr[1]) : null);
+    const vbr = vLine.match(/(\d+) kb\/s/); v.bitrate = vbr ? +vbr[1] : null;
+    v.bitDepth = /12le/.test(v.pixfmt || "") ? 12 : /10le|10be|p010/.test(v.pixfmt || "") ? 10 : 8;
+    v.transfer = /smpte2084/.test(colorBits) ? "pq" : /arib-std-b67/.test(colorBits) ? "hlg" : null;
+    v.dolby = /DOVI|dolby ?vision/i.test(text);
+    v.hdr = !!v.transfer;
+    v.hdrLabel = v.transfer === "pq" ? (v.dolby ? "Dolby Vision / HDR10" : "HDR10") : v.transfer === "hlg" ? "HLG" : "SDR";
+    const rot = text.match(/rotation of (-?[\d.]+) degrees/) || text.match(/rotate\s*:\s*(-?\d+)/);
+    v.rotation = rot ? Math.round(parseFloat(rot[1])) : 0;
+    const swap = Math.abs(v.rotation) % 180 === 90;
+    v.dispW = swap ? v.height : v.width; v.dispH = swap ? v.width : v.height;
+    info.video = v;
+  }
+  const aLine = lines.find((l) => /Stream #0:\d+.*Audio: /.test(l));
+  if (aLine) {
+    const a = {};
+    const c = aLine.match(/Audio: ([\w-]+)/); a.codec = c ? c[1] : "unknown";
+    const hz = aLine.match(/(\d+) Hz/); a.rate = hz ? +hz[1] : null;
+    const ch = aLine.match(/Hz, ([^,]+)/); a.channels = ch ? ch[1].trim() : null;
+    const abr = aLine.match(/(\d+) kb\/s/); a.bitrate = abr ? +abr[1] : null;
+    info.audio = a;
+  }
+  return info;
+}
+
+async function probeFile(f) {
+  const path = await mountFile(f);
+  const { logs } = await run(["-hide_banner", "-i", path]);
+  const info = parseProbe(logs.join("\n"));
+  info.size = f.size;
+  info.ext = ((f.name || "").split(".").pop() || "").toLowerCase();
+  const v = info.video;
+  if (v) {
+    // how much picture the bitrate carries: camera originals sit far above this, re-shared downloads far below
+    const kbps = v.bitrate || info.bitrate || (f.size * 8 / 1000 / Math.max(0.1, info.duration));
+    const eff = v.codec === "hevc" ? 1.6 : v.codec === "av1" ? 2 : v.codec === "vp9" ? 1.5 : 1;
+    const short = Math.min(v.dispW, v.dispH);
+    info.kbps = kbps;
+    info.bpp = kbps * 1000 / (v.dispW * v.dispH * Math.max(1, v.fps || 30));
+    info.lowRes = short < 900;
+    info.lowBitrate = info.bpp * eff < 0.05;
+    info.compressed = info.lowRes || info.lowBitrate;
+    info.belowTop = short < 2152 && Math.max(v.dispW, v.dispH) < 3832;
+  }
+  return info;
+}
+
+const CODEC_NAMES = { h264: "H.264", hevc: "HEVC", vp9: "VP9", vp8: "VP8", av1: "AV1", prores: "ProRes", mpeg4: "MPEG-4", mjpeg: "MJPEG", aac: "AAC", mp3: "MP3", opus: "Opus", vorbis: "Vorbis", ac3: "AC-3", eac3: "E-AC-3", pcm_s16le: "PCM", alac: "ALAC", flac: "FLAC" };
+const codecName = (c) => CODEC_NAMES[c] || (c ? c.toUpperCase() : "—");
+
+// TikTok-friendly: MP4/MOV, H.264/H.265, ≤ 4K, ≤ 60 FPS, AAC/MP3 audio, ≤ 60 min
+function judge(info) {
+  const issues = [];
+  if (!info.video) return { ok: false, canProcess: false, issues: [{ fixable: false, reason: "ما لقينا مسار فيديو نقدر نقرأه في هذا الملف.", fix: "تأكد إن الملف فيديو سليم، أو صدّره من جديد بصيغة MP4." }] };
+  const v = info.video;
+  const isMp4 = /mp4|mov|m4a|3gp/.test(info.container || "") || ["mp4", "mov", "m4v"].includes(info.ext);
+  if (!isMp4) issues.push({ fixable: true, reason: `الحاوية (${info.ext || info.container || "؟"}) مو MP4 ولا MOV.`, fix: "جلاء Max يحوّله إلى MP4 تلقائيًا." });
+  if (!["h264", "hevc"].includes(v.codec)) issues.push({ fixable: true, reason: `ترميز الفيديو ${codecName(v.codec)} ما يدعمه تيك توك بشكل جيد.`, fix: "جلاء Max يعيد ترميزه إلى H.264 بجودة عالية." });
+  if (Math.max(v.dispW, v.dispH) > 4096 || Math.min(v.dispW, v.dispH) > 2304) issues.push({ fixable: true, reason: `الدقة ${v.dispW}×${v.dispH} أعلى من 4K.`, fix: "جلاء Max يصغّرها إلى 4K بجودة عالية." });
+  if (v.fps && v.fps > 60.5) issues.push({ fixable: true, reason: `الإطارات ${fmtFps(v.fps)} أعلى من 60.`, fix: "جلاء Max يضبطها على 60 إطار." });
+  if (info.audio && !["aac", "mp3"].includes(info.audio.codec)) issues.push({ fixable: true, reason: `ترميز الصوت ${codecName(info.audio.codec)} ممكن ما ينقبل.`, fix: "جلاء Max يحوّل الصوت إلى AAC." });
+  if (info.duration > 3600) issues.push({ fixable: false, reason: "المقطع أطول من 60 دقيقة، وهو الحد الأعلى للرفع من المتصفح.", fix: "قصّ المقطع لأقل من 60 دقيقة وجرّب مرة ثانية." });
+  if (Math.min(v.dispW, v.dispH) < 360) issues.push({ fixable: false, soft: true, reason: "الدقة قليلة جدًا وممكن تطلع غير واضحة في تيك توك.", fix: "شغّل «تحسين الجودة»، وجرّب «الترقية إلى 4K» لو تبي صورة أكبر." });
+  return { ok: issues.filter((i) => !i.soft).length === 0, canProcess: !issues.some((i) => !i.fixable && !i.soft), issues };
+}
+
+// ================================================================ the tools (same weights as Jalaa Studio)
+
+// Denoise first (noise + compression blocks), then a halo-safe contrast-adaptive sharpen (CAS). Unsharp is only a fallback.
+const ENHANCE = {
+  light:  { dn: "hqdn3d=1.2:1.0:3:2.5", cas: 0.30, us: "unsharp=5:5:0.35:5:5:0" },
+  medium: { dn: "hqdn3d=2.0:1.6:4.5:3.5", cas: 0.45, us: "unsharp=5:5:0.55:5:5:0" },
+  strong: { dn: "hqdn3d=3.0:2.4:6:5", cas: 0.60, us: "unsharp=5:5:0.75:5:5:0" },
+};
+const STRENGTH_NAME = { light: "خفيف", medium: "متوسط", strong: "قوي" };
+const even = (n) => Math.max(2, Math.round(n / 2) * 2);
+
+// output size: keep the source; fit 4K when upscaling; never above 4K
+function targetSize(info, opts) {
+  const w = info.video.dispW, h = info.video.dispH, land = w >= h;
+  const fit = Math.min((land ? 3840 : 2160) / w, (land ? 2160 : 3840) / h);
+  if (opts.upscale && fit > 1.02) return { w: even(w * fit), h: even(h * fit), scaled: "up" };
+  if (fit < 1) return { w: even(w * fit), h: even(h * fit), scaled: "down" };
+  return { w: even(w), h: even(h), scaled: null };
+}
+
+// no tool on, and the camera's own H.264 / HEVC fits TikTok as it is: keep the picture exactly as recorded
+function canKeep(info, opts) {
+  const v = info.video;
+  return !opts.enhance && !(opts.upscale && targetSize(info, opts).scaled === "up") && ["h264", "hevc"].includes(v.codec)
+    && (!v.fps || v.fps <= 60.5) && Math.max(v.dispW, v.dispH) <= 4096 && Math.min(v.dispW, v.dispH) <= 2304;
+}
+
+async function videoFilters(info, opts, { forLighter = false } = {}) {
+  const c = await capabilities(), f = [];
+  if (opts.enhance) {
+    const e = ENHANCE[opts.strength] || ENHANCE.medium;
+    if (c.hqdn3d) f.push(e.dn);
+    f.push(c.cas ? `cas=${e.cas}` : e.us);
+  }
+  const t = targetSize(info, forLighter ? { ...opts, upscale: false } : opts);
+  if (t.scaled || info.video.dispW % 2 || info.video.dispH % 2) {
+    f.push(`scale=${t.w}:${t.h}:flags=lanczos`);
+    if (t.scaled === "up") f.push(c.cas ? "cas=0.25" : "unsharp=3:3:0.3:3:3:0");
+  }
+  if (info.video.fps && info.video.fps > 60.5) f.push("fps=60");
+  return { chain: f.join(","), size: t };
+}
+
+function x264Args(crf, preset, fps) {
+  return ["-c:v", "libx264", "-preset", preset, "-crf", String(crf), "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", String(Math.round(Math.min(60, fps || 30) * 2))];
+}
+function colorTags(v) {
+  if (!v.hdr) return [];
+  return ["-color_primaries", "bt2020", "-color_trc", v.transfer === "pq" ? "smpte2084" : "arib-std-b67", "-colorspace", "bt2020nc"];
+}
+function hdrX265Args(v, crf) {
+  const trc = v.transfer === "pq" ? "smpte2084" : "arib-std-b67";
+  return ["-c:v", "libx265", "-preset", "fast", "-crf", String(crf), "-pix_fmt", "yuv420p10le", "-tag:v", "hvc1",
+    "-x265-params", `colorprim=bt2020:transfer=${trc}:colormatrix=bt2020nc:repeat-headers=1${v.transfer === "pq" ? ":hdr10=1" : ""}:log-level=error`, ...colorTags(v)];
+}
+function audioArgs(info, lighter) {
+  if (!info.audio) return ["-an"];
+  if (!lighter && info.audio.codec === "aac") return ["-c:a", "copy"];
+  if (lighter && info.audio.codec === "aac" && info.audio.bitrate && info.audio.bitrate <= 192) return ["-c:a", "copy"];
+  return ["-c:a", "aac", "-b:a", lighter ? "160k" : "256k", "-ar", "48000", "-ac", "2"];
+}
+// in-browser encoding runs on one thread, so presets are picked for a sensible wait; the low CRF keeps quality high
+function presetFor(size, lighter) {
+  const px = size.w * size.h;
+  if (lighter) return px > 2.2e6 ? "faster" : "medium";
+  return px > 2.2e6 ? "veryfast" : "fast";
+}
+// "time=00:00:05.12" and "speed=0.5x" from the engine's log
+function progressParser(total, onProgress) {
+  return (line) => {
+    const m = line.match(/time=\s*(\d+):(\d+):([\d.]+)/);
+    if (!m) return;
+    const sp = line.match(/speed=\s*([\d.]+)x/);
+    onProgress(Math.max(0, Math.min(1, total ? toSec(m[1], m[2], m[3]) / total : 0)), sp ? parseFloat(sp[1]) : null);
+  };
+}
+const errTail = (logs) => logs.filter((l) => /error|invalid|unknown|failed|not found|cannot|unable|could not/i.test(l)).slice(-6).join("\n") || logs.slice(-6).join("\n");
+// every output carries only Jalaa's encoder tag: no location, dates or device keys
+const CLEAN_META = ["-map_metadata", "-1", "-map_chapters", "-1", "-metadata", `encoder=${ENCODER_TAG}`];
+
+// Jalaa Max ("max") or the smaller extra copy ("lighter")
+async function exportClip(f, info, opts, kind, hooks) {
+  let input = await mountFile(f);
+  const v = info.video, lighter = kind === "lighter";
+  const outPath = lighter ? "/out-lighter.mp4" : "/out-max.mp4";
+  await deleteIfExists(outPath);
+  const base = ["-hide_banner", "-nostdin", "-y", "-i", input, "-map", "0:v:0", "-map", "0:a:0?", "-sn", "-dn", ...CLEAN_META];
+  const onLine = progressParser(info.duration, hooks.onProgress);
+
+  if (!lighter && canKeep(info, opts)) {
+    hooks.onStage?.("keep");
+    const { code, logs } = await run([...base, "-c:v", "copy", ...(v.codec === "hevc" ? ["-tag:v", "hvc1"] : []), ...audioArgs(info, false), "-movflags", "+faststart", outPath], onLine);
+    if (code === 0) {
+      hooks.onStage?.("write");
+      const data = await readAndDelete(outPath);
+      return { blob: new Blob([data.buffer], { type: "video/mp4" }), size: data.byteLength, chain: "copy", kept: true,
+        outInfo: { width: v.dispW, height: v.dispH, fps: v.fps, codec: v.codec, hdr: v.hdrLabel, audio: audioLabel(info, false), upscaled: false } };
+    }
+    await deleteIfExists(outPath);   // the container refused the copy: fall through to a full Jalaa Max encode
+  }
+
+  const c = await capabilities();
+  let hdrOk = false;
+  if (!lighter && v.hdr && c.x265) { hdrOk = await checkHdrEncode(input); input = await mountFile(f); base[4] = input; }
+  const { chain, size } = await videoFilters(info, opts, { forLighter: lighter });
+  const vf = chain ? ["-vf", chain] : [];
+  const timing = v.fps && v.fps > 60.5 ? [] : ["-fps_mode", "passthrough"];
+  const tail = [...audioArgs(info, lighter), "-movflags", "+faststart", outPath];
+  const attempts = [];
+  if (!lighter && v.hdr && hdrOk) attempts.push({ label: "x265", args: hdrX265Args(v, 18), hdr: true });
+  attempts.push({ label: "x264", args: [...x264Args(lighter ? 22 : 17, presetFor(size, lighter), v.fps), ...colorTags(v)], hdr: false });
+
+  let lastLogs = [], hdrKept = false, used = null;
+  for (const a of attempts) {
+    hooks.onStage?.("encode", a.label);
+    let { code, logs } = await run([...base, ...vf, ...timing, ...a.args, ...tail], onLine);
+    if (code !== 0 && logs.some((l) => /Unrecognized option 'fps_mode'|Option fps_mode not found/.test(l))) {
+      const i = timing.indexOf("-fps_mode"); if (i >= 0) timing.splice(i, 2, "-vsync", "passthrough");
+      ({ code, logs } = await run([...base, ...vf, ...timing, ...a.args, ...tail], onLine));
+    }
+    lastLogs = logs;
+    if (code === 0) { hdrKept = a.hdr; used = a.label; break; }
+    await deleteIfExists(outPath);
+    if (a === attempts[attempts.length - 1]) throw Object.assign(new Error("encode-failed"), { detail: errTail(lastLogs) });
+  }
+  hooks.onStage?.("write");
+  const data = await readAndDelete(outPath);
+  const fps = v.fps && v.fps > 60.5 ? 60 : v.fps;
+  return { blob: new Blob([data.buffer], { type: "video/mp4" }), size: data.byteLength, chain: chain || "none", used, kept: false,
+    outInfo: { width: size.w, height: size.h, fps, codec: hdrKept ? "hevc" : "h264", hdr: hdrKept ? v.hdrLabel : v.hdr ? "8-bit" : "SDR",
+      audio: audioLabel(info, lighter), upscaled: !lighter && size.w * size.h > v.dispW * v.dispH } };
+}
+function audioLabel(info, lighter) {
+  if (!info.audio) return "بدون صوت";
+  const a = audioArgs(info, lighter);
+  return a.includes("copy") ? "AAC (الأصلي)" : `AAC ${lighter ? "160k" : "256k"}`;
+}
+
+// a short silent before / after sample (about 4 seconds), the same size on both sides
+async function previewClip(f, info, opts, hooks) {
+  const input = await mountFile(f);
+  const len = Math.min(4, Math.max(1, (info.duration || 4) - 0.1));
+  const start = info.duration > 8 ? Math.min(info.duration * 0.3, info.duration - len - 0.2) : 0;
+  const { chain, size } = await videoFilters(info, opts);
+  const scaleOnly = size.scaled || info.video.dispW % 2 || info.video.dispH % 2 ? `scale=${size.w}:${size.h}:flags=bicubic` : "";
+  const fpsCap = info.video.fps && info.video.fps > 60.5 ? "fps=60" : "";
+  const beforeChain = [scaleOnly, fpsCap].filter(Boolean).join(",");
+  const common = ["-hide_banner", "-nostdin", "-y", "-ss", start.toFixed(2), "-t", len.toFixed(2), "-i", input, "-map", "0:v:0", "-an", "-sn", "-dn", "-map_metadata", "-1"];
+  const enc = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
+  hooks.onStage?.("before");
+  let r = await run([...common, ...(beforeChain ? ["-vf", beforeChain] : []), ...enc, "/prev-before.mp4"], progressParser(len, (p) => hooks.onProgress(p * 0.35)));
+  if (r.code !== 0) throw Object.assign(new Error("preview-failed"), { detail: errTail(r.logs) });
+  hooks.onStage?.("after");
+  r = await run([...common, ...(chain ? ["-vf", chain] : []), ...enc, "/prev-after.mp4"], progressParser(len, (p) => hooks.onProgress(0.35 + p * 0.65)));
+  if (r.code !== 0) { await deleteIfExists("/prev-before.mp4"); throw Object.assign(new Error("preview-failed"), { detail: errTail(r.logs) }); }
+  const b = await readAndDelete("/prev-before.mp4"), a = await readAndDelete("/prev-after.mp4");
+  return { before: new Blob([b.buffer], { type: "video/mp4" }), after: new Blob([a.buffer], { type: "video/mp4" }), start, len, chain: chain || "none" };
+}
+
+// ================================================================ page state
+
+const opts = { enhance: true, strength: "medium", upscale: false, lighter: false };
+let file = null, info = null, verdict = null, busy = false, runId = 0, wakeLock = null;
+let result = null, lighterOut = null, lastJob = null, timings = [];
 
 function setStep(n) {
-  document.querySelectorAll("#steps li").forEach((li) => {
-    const k = +li.dataset.step;
-    li.classList.toggle("on", k === n); li.classList.toggle("done", k < n);
-  });
+  document.querySelectorAll("#steps li").forEach((li) => { const k = +li.dataset.step; li.classList.toggle("on", k === n); li.classList.toggle("done", k < n); });
 }
 
 const fileInput = $("file"), drop = $("drop");
@@ -456,903 +922,366 @@ drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove
 const choose = () => { if (!busy) { fileInput.value = ""; fileInput.click(); } };
 $("change").addEventListener("click", choose);
 $("again").addEventListener("click", choose);
-$("enh").addEventListener("change", () => { if (!busy) refreshPlan(); });
 
-let srcUrl = null, outUrl = null;
-function setVideo(el, blob, which) {
-  if (which === "src" && srcUrl) URL.revokeObjectURL(srcUrl);
-  if (which === "out" && outUrl) URL.revokeObjectURL(outUrl);
-  const u = blob ? URL.createObjectURL(blob) : "";
-  if (which === "src") srcUrl = u; else outUrl = u;
-  el.removeAttribute("src"); if (u) el.src = u; else el.load();
-}
-
-async function pick(f) {
-  if (busy) return;
-  file = f; info = null; plan = null; clearResult(); hideMsg();
-  $("pickCard").hidden = true; $("studio").hidden = false; setStep(2);
-  $("srcName").textContent = f.name || "video";
-  setVideo($("srcVideo"), f, "src");
-  $("facts").innerHTML = ""; $("srcNotes").innerHTML = ""; $("planList").innerHTML = "";
-  $("verdict").innerHTML = `<b><span class="spin"></span>نفحص المقطع…</b><small>نقرأ الترميز والدقة والإطارات والألوان والصوت.</small>`;
-  $("enhRow").hidden = true; $("outLine").hidden = true; $("prog").hidden = true;
-  $("go").disabled = true; $("go").hidden = false; $("cancel").hidden = true;
-  try {
-    const s = await analyze(f);
-    if (file !== f) return;
-    if (!s.canDecode) throw new Error("متصفحك ما يقدر يقرأ ترميز هذا الفيديو. جرّب سفاري أو كروم محدّث، أو احفظ المقطع بصيغة «الأكثر توافقًا» من إعدادات الكاميرا.");
-    info = s;
-    renderFacts(s); fitBox($("srcBox"), s.width, s.height);
-    // raise the quality whenever there is room: compressed clips, and anything below 4K. 4K camera originals are kept.
-    $("enh").checked = s.compressed || s.belowTop;
-    await refreshPlan();
-  } catch (err) {
-    if (file !== f) return;
-    $("verdict").innerHTML = `<b>تحتاج مراجعة</b><small>ما قدرنا نجهّز هذا الملف.</small>`;
-    showMsg(err?.message || String(err));
-  }
-}
-
-// ---------------------------------------------------------------- analysis
-
-async function readDevice(input) {
-  try {
-    const t = await input.getMetadataTags(), raw = t?.raw || {};
-    const str = (x) => typeof x === "string" ? x : x instanceof Uint8Array ? new TextDecoder().decode(x).replace(/[^\x20-\x7e]/g, "").trim() : "";
-    const model = str(raw["com.apple.quicktime.model"]), make = str(raw["com.apple.quicktime.make"]);
-    if (/iphone/i.test(model)) return model.replace(/iphone/i, "آيفون").trim();
-    if (model) return `${make} ${model}`.trim();
-    return make;
-  } catch { return ""; }
-}
-
-async function analyze(f) {
-  const input = new Input({ source: new BlobSource(f), formats: ALL_FORMATS });
-  try {
-    const v = await input.getPrimaryVideoTrack();
-    if (!v) throw new Error("الملف ما فيه فيديو.");
-    const a = await input.getPrimaryAudioTrack();
-    const [codec, width, height, duration, stats, fr, canDecode, hdr, cs] = await Promise.all([
-      v.getCodec(), v.getDisplayWidth(), v.getDisplayHeight(), input.computeDuration(),
-      v.computePacketStats(300), v.computeFrameRateMetrics({ targetPacketCount: 300 }).catch(() => ({})), v.canDecode(),
-      v.hasHighDynamicRange().catch(() => false), v.getColorSpace().catch(() => ({}))]);
-    const fps = fr.underlyingFrameRate || fr.bestGuessFrameRate || stats.averagePacketRate || 30;
-    let audio = null;
-    if (a) {
-      const [ac, ch, sr, cfg] = await Promise.all([a.getCodec(), a.getNumberOfChannels().catch(() => 0), a.getSampleRate().catch(() => 0), a.getDecoderConfig().catch(() => null)]);
-      audio = { codec: ac, channels: ch, sampleRate: sr, profile: cfg?.codec || "" };
-    }
-    const device = await readDevice(input);
-    const bitrate = stats.averageBitrate || (f.size * 8 / Math.max(0.1, duration));
-    const transfer = cs?.transfer || "";
-    const s = { width, height, duration, codec, fps, cfr: fr.frameRateIsConstant !== false, bitrate, canDecode, size: f.size, audio, device,
-      hdr: !!hdr || transfer === "hlg" || transfer === "pq", hdrKind: transfer === "hlg" ? "HLG" : transfer === "pq" ? "HDR10" : "HDR" };
-    // how much picture the bitrate can carry: camera originals sit far above these limits, re-shared downloads far below
-    const short = Math.min(width, height), eff = codec === "hevc" ? 1.6 : codec === "av1" ? 2 : codec === "vp9" ? 1.5 : 1;
-    s.bpp = bitrate / (width * height * Math.max(1, fps));
-    s.lowRes = short < 900;
-    s.lowBitrate = s.bpp * eff < 0.05;
-    s.compressed = s.lowRes || s.lowBitrate;
-    s.belowTop = short < UPSCALE.short - 8 && Math.max(width, height) < UPSCALE.long - 8;
-    return s;
-  } finally { input.dispose?.(); }
-}
-
-const CODEC_NAME = { avc: "H.264", hevc: "HEVC", vp9: "VP9", av1: "AV1", vp8: "VP8" };
-function renderFacts(s) {
-  const facts = [
-    ...(s.device ? [["الجهاز", s.device, false, true]] : []),
-    ["الدقة", `${s.width} × ${s.height}`, s.lowRes],
-    ["الإطارات", `${fmtFps(s.fps)} FPS${s.cfr ? "" : " · VFR"}`],
-    ["الترميز", `${CODEC_NAME[s.codec] || s.codec || "—"}${s.hdr ? ` · ${s.hdrKind}` : ""}`],
-    ["البتريت", `${(s.bitrate / 1e6).toFixed(1)} Mbps`, s.lowBitrate],
-    ["المدة", fmtTime(s.duration)],
-    ["الحجم", fmtSize(s.size)],
-    ["الصوت", s.audio ? `${(s.audio.codec || "").toUpperCase()} · ${s.audio.sampleRate ? (s.audio.sampleRate / 1000).toFixed(1).replace(/\.0$/, "") + " kHz" : "—"}` : "بدون صوت"],
-  ];
-  $("facts").innerHTML = facts.map(([k, v, al, good]) => `<div class="fact${al ? " alert" : good ? " good" : ""}"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
-  const notes = [];
-  if (s.compressed) notes.push(["warn", s.lowRes ? "<b>دقة المقطع قليلة.</b> شغّلنا لك «تحسين ورفع الدقة» عشان يوصل لتيك توك بدقة أعلى وتفاصيل أوضح." :
-    "<b>المقطع مضغوط.</b> البتريت قليل لهذه الدقة (غالبًا منزّل من برنامج ثاني)، فشغّلنا لك «تحسين ورفع الدقة» عشان ينظّف آثار الضغط."]);
-  if (IS_MOBILE && s.duration > 300) notes.push(["warn", "<b>المقطع طويل.</b> على الجوال يفضّل تقسيمه لأجزاء أقل من 5 دقائق."]);
-  $("srcNotes").innerHTML = notes.map(([c, t]) => `<p class="note ${c}" style="margin:0">${t}</p>`).join("");
-}
-
-// ---------------------------------------------------------------- the plan: Jalaa decides, the person presses one button
-
-const RATES = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60];
-function cfrRate(fps) {
-  let best = 30, d = Infinity;
-  for (const r of RATES) { const k = Math.abs(r - fps); if (k < d) { d = k; best = r; } }
-  return best;
-}
-const even = (x) => Math.max(2, Math.round(x / 2) * 2);
-// scale (w, h) so the short side reaches `short` without the long side passing `long`; never shrinks unless it must fit `long`
-function fitSize(w, h, short, long) {
-  let k = Math.min(short ? short / Math.min(w, h) : 1, long / Math.max(w, h));
-  if (!short) k = Math.min(1, k);
-  else if (k < 1) k = Math.min(1, long / Math.max(w, h));
-  return [even(w * k), even(h * k)];
-}
-
-// the encoders this device really has for the final size, best first. H.264 first: it is TikTok's recommended codec, and
-// browsers write its colour description into the stream itself. Chrome's HEVC encoder on Windows leaves that out, so a
-// server that reads only the stream (FFmpeg does) decodes it with the wrong matrix and reds/blues lose ~10%.
-// HEVC stays as the fallback for sizes a device can only do in HEVC.
-// Quality is quantizer driven (like CRF 18) where the browser supports it, with a generous bitrate as the fallback.
-async function pickEncoders(w, h, fps) {
-  const px = w * h * fps, list = [];
-  for (const codec of ["avc", "hevc"]) {
-    const bpp = codec === "hevc" ? 0.2 : 0.26, cap = codec === "hevc" ? 80e6 : 100e6, floor = codec === "hevc" ? 10e6 : 14e6;
-    const bitrate = Math.round(Math.min(cap, Math.max(floor, px * bpp, (info?.bitrate || 0) * 1.15)));
-    let ok = false;
-    try { ok = await canEncodeVideo(codec, { width: w, height: h, bitrate }); } catch {}
-    if (ok) list.push({ codec, bitrate, qp: 18 });
-  }
-  return list;
-}
-
-function audioPlan(s) {
-  if (!s.audio) return { mode: "none" };
-  const a = s.audio;
-  const lc = !/mp4a\.40\.(5|29)/i.test(a.profile);
-  if (a.codec === "aac" && lc && a.channels === 2 && a.sampleRate === AUDIO_RATE) return { mode: "copy" };
-  if (aacOk) return { mode: "aac" };
-  return a.codec === "aac" ? { mode: "copy" } : { mode: "drop" };
-}
-
-async function makePlan(s, enhance) {
-  const S = [s.width - (s.width % 2), s.height - (s.height % 2)];
-  const fps = s.fps > 61 ? 60 : cfrRate(s.fps);
-  const tooBig = Math.max(s.width, s.height) > 4096;
-  const audio = audioPlan(s);
-  // camera originals (HEVC, or H.264 in SDR) up to 4K60 are kept exactly as recorded: every re-encode loses detail
-  // before TikTok compresses the clip again, so the picture TikTok receives is the camera's own
-  const copyable = (s.codec === "hevc" || (s.codec === "avc" && !s.hdr)) && s.fps <= 61 && !tooBig;
-  if (!enhance && copyable) return { kind: "keep", S, T: S, P: S, fps: s.fps, audio, enc: [] };
-  let T = tooBig ? fitSize(s.width, s.height, 0, 3840) : S, P = T, detail = 0, clean = 1;
-  let kind = s.hdr ? "tonemap" : "encode";
-  if (enhance) {
-    kind = "enhance";
-    T = fitSize(s.width, s.height, UPSCALE.short, UPSCALE.long);
-    if (Math.min(...T) < Math.min(...S)) T = fitSize(s.width, s.height, 0, UPSCALE.long);
-    // work at the smaller of source and final size (downscale first, upscale last); phones clean at ≤1920
-    P = T[0] * T[1] <= S[0] * S[1] ? T : S;
-    if (IS_MOBILE && Math.max(...P) > MOBILE_ENHANCE_LONG_EDGE) P = fitSize(P[0], P[1], 0, MOBILE_ENHANCE_LONG_EDGE);
-    // compressed clips get firmer cleaning and stronger detail; clean camera footage only a light touch
-    detail = s.compressed ? 0.85 : 0.6;
-    clean = s.lowBitrate ? 1.35 : s.compressed ? 1.1 : 0.8;
-  }
-  const enc = await pickEncoders(T[0], T[1], fps);
-  return { kind, S, T, P, fps, audio, enc, detail, clean };
-}
-
-async function refreshPlan() {
-  if (!info) return;
-  const want = $("enh").checked, s = info;
-  $("go").disabled = true;
-  const p = await makePlan(s, want);
-  if (s !== info || want !== $("enh").checked) return;   // the choice changed while we were checking the encoders
-  plan = p;
-  renderPlan(p);
-  $("go").disabled = p.kind !== "keep" && !p.enc.length;
-  if (p.kind !== "keep" && !p.enc.length) showMsg(`جهازك ما يقدر يرمّز فيديو بمقاس ${p.T[0]}×${p.T[1]} في المتصفح. ${want ? "طفّ «تحسين ورفع الدقة» وجرّب." : "جرّب كروم أو سفاري محدّث."}`);
-  else hideMsg();
-}
-
-function renderPlan(p) {
-  const s = info, res = (a) => `⁦${a[0]}×${a[1]}⁩`, enc = p.enc[0]?.codec, encName = CODEC_NAME[enc] || "H.264", srcName = CODEC_NAME[s.codec] || s.codec;
-  const items = [];
-  let badge = "جلاء MAX", title, sub;
-  if (p.kind === "keep") {
-    title = "نحافظ على صورتك كما هي";
-    sub = s.device ? `مقطع ${s.device} أصلي بجودة ممتازة.` : "مقطع كاميرا أصلي بجودة ممتازة.";
-    items.push(["", `صورة ${srcName} الأصلية ${res(p.S)} و${fmtFps(s.fps)} إطار، بدون أي إعادة ضغط. ولا بكسل يتغيّر.`]);
-    if (s.hdr) items.push(["", `ألوان ${s.hdrKind} تبقى مثل ما صوّرتها.`]);
-  } else if (p.kind === "enhance") {
-    const up = p.T[0] * p.T[1] > p.S[0] * p.S[1];
-    badge = "جلاء MAX · رفع الجودة";
-    title = s.compressed ? "المقطع مضغوط: بننظّفه ونرفع جودته" : up ? `نرفع جودة مقطعك إلى ${Math.min(...p.T) >= 2160 ? "4K" : res(p.T)}` : "نوضّح تفاصيل مقطعك";
-    sub = s.compressed ? "نرجّع اللي ضاع من الضغط قبل ما يضغطه تيك توك مرة ثانية." : "تفاصيل أوضح ودقة أعلى، فيوصل لتيك توك أنظف ويطلع أحدّ.";
-    items.push(["", "تنظيف التشويش وآثار الضغط إطار بإطار على كرت الشاشة."]);
-    items.push(["", p.T[0] * p.T[1] > p.S[0] * p.S[1] ? `رفع الدقة من ${res(p.S)} إلى ${res(p.T)}${Math.min(...p.T) >= 2160 ? " (4K)" : Math.min(...p.T) >= 1440 ? " (2K)" : ""} مع توضيح التفاصيل.` : `توضيح التفاصيل بنفس الدقة ${res(p.T)}.`]);
-    if (s.hdr) items.push(["", "تحويل ألوان HDR إلى SDR بشكل صحيح عشان ما تطلع باهتة."]);
-    items.push(["", `ترميز ${encName} بجودة عالية جدًا وإطارات ثابتة ${fmtFps(p.fps)} FPS.`]);
-  } else {
-    title = s.codec === enc ? `ترميز ${encName} بجودة شبه أصلية` : `نحوّله من ${srcName} إلى ${encName}`;
-    sub = s.fps > 61 ? `المقطع ${fmtFps(s.fps)} إطار، وتيك توك يعرض حتى 60.` : p.kind === "tonemap" ? "ألوان HDR تحتاج تحويل عشان تطلع صح في تيك توك." :
-      Math.max(s.width, s.height) > 4096 ? "المقطع أكبر من 4K، فنخليه 4K." : "صيغة المقطع ما تناسب تيك توك، فنعيد ترميزه بجودة شبه أصلية.";
-    items.push(["", `ترميز ${encName} بجودة عالية جدًا (مثل CRF 18) بالدقة ${res(p.T)}.`]);
-    if (p.kind === "tonemap") items.push(["", "تحويل ألوان HDR إلى SDR بشكل صحيح عشان ما تطلع باهتة."]);
-    items.push(["", `إطارات ثابتة ${fmtFps(p.fps)} FPS عشان التشغيل يكون ناعم.`]);
-  }
-  const a = p.audio;
-  if (a.mode === "copy") items.push(["", "الصوت AAC ستيريو كما هو."]);
-  else if (a.mode === "aac") items.push(["", "الصوت يتجهز AAC ستيريو 48 kHz، وهو اللي يناسب تيك توك."]);
-  else if (a.mode === "none") items.push(["", "المقطع بدون صوت."]);
-  else items.push(["warn", "متصفحك ما يقدر يجهّز هذا الصوت، فالناتج بيكون بدون صوت."]);
-  items.push(["", "ملف MP4 نظيف: نشيل بيانات الموقع والتاريخ ومسارات الآيفون الإضافية."]);
-  if (IS_MOBILE && p.kind === "enhance" && Math.max(...p.T) > 2000) items.push(["warn", "التحسين ثقيل على الجوال: خلّ الشاشة شغالة والصفحة مفتوحة لين يخلص."]);
-  $("verdict").innerHTML = `<span class="badge">${badge}</span><b>${title}</b><small>${sub}</small>`;
-  $("planList").innerHTML = items.map(([c, t]) => `<li class="${c}"><svg class="i"><use href="#i-${c ? "alert" : "check"}"/></svg><span>${t}</span></li>`).join("");
-  $("enhRow").hidden = false;
-  $("enhHint").textContent = s.compressed ? "شغّلناه لك لأن المقطع مضغوط أو دقته قليلة." :
-    s.belowTop ? `شغّلناه لك عشان نرفع الدقة إلى 4K ونوضّح التفاصيل.${s.hdr && s.codec === "hevc" ? " طفّه لو تبي تحافظ على ألوان HDR الأصلية." : ""}` :
-    "مقطعك 4K أصلي، فنحافظ عليه كما هو. شغّله لو تبي حدة أكثر.";
-  const audioTxt = a.mode === "none" || a.mode === "drop" ? "بدون صوت" : "AAC";
-  const codecTxt = p.kind === "keep" ? `${srcName} الأصلي` : encName;
-  $("outLine").innerHTML = `الناتج: <b>${codecTxt} · ${res(p.T)} · ${fmtFps(p.kind === "keep" ? s.fps : p.fps)} FPS · ${audioTxt}</b>`;
-  $("outLine").hidden = false;
-}
-
-// ---------------------------------------------------------------- output target: stream to the device's private storage (OPFS) so the
-// finished video never sits in memory — an in-memory buffer is what crashed iPhone Safari.
-
-const WRITER_SRC = `let h=null;onmessage=async(e)=>{const m=e.data;try{
-if(m.t==="open"){const root=await navigator.storage.getDirectory();const fh=await root.getFileHandle(m.name,{create:true});h=await fh.createSyncAccessHandle();h.truncate(0);}
-else if(m.t==="w"){let off=0;while(off<m.data.byteLength){off+=h.write(m.data.subarray(off),{at:m.pos+off});}}
-else if(m.t==="close"){if(h){h.flush();h.close();h=null;}}
-postMessage({id:m.id,ok:1});}catch(err){postMessage({id:m.id,err:String(err&&err.message||err)});}};`;
-
-async function makeTarget(name, prefix = "jalaa-") {
-  try {
-    if (!navigator.storage?.getDirectory || typeof Worker === "undefined") throw 0;
-    const root = await navigator.storage.getDirectory();
-    for await (const key of root.keys()) if (key.startsWith(prefix)) await root.removeEntry(key).catch(() => {});
-    const url = URL.createObjectURL(new Blob([WRITER_SRC], { type: "text/javascript" }));
-    const worker = new Worker(url); URL.revokeObjectURL(url);
-    let seq = 0; const waiting = new Map();
-    worker.onmessage = (e) => { const p = waiting.get(e.data.id); waiting.delete(e.data.id); e.data.err ? p.reject(new Error(e.data.err)) : p.resolve(); };
-    worker.onerror = (e) => { for (const p of waiting.values()) p.reject(new Error(e.message || "writer")); waiting.clear(); };
-    const call = (msg, transfer) => new Promise((resolve, reject) => { const id = ++seq; waiting.set(id, { resolve, reject }); worker.postMessage({ ...msg, id }, transfer || []); });
-    await call({ t: "open", name });
-    let closed = false;
-    const close = async () => { if (!closed) { closed = true; await call({ t: "close" }); } };
-    const writable = new WritableStream({
-      write(chunk) { const data = chunk.data.slice(); return call({ t: "w", data, pos: chunk.position }, [data.buffer]); },
-      close,
-    });
-    return {
-      target: new StreamTarget(writable, { chunked: true, chunkSize: 4 * 1024 * 1024 }), fastStart: false,
-      async finish() { await close(); worker.terminate(); return await (await root.getFileHandle(name)).getFile(); },
-      abort() { close().catch(() => {}).finally(() => worker.terminate()); },
-    };
-  } catch {
-    const target = new BufferTarget();
-    return { target, fastStart: "in-memory", async finish() { return new Blob([target.buffer], { type: "video/mp4" }); }, abort() {} };
-  }
-}
-
-// every output carries only Jalaa's encoder tag: no location, dates, device keys or the iPhone's extra metadata tracks
-const cleanTags = () => ({ creationTime: null, raw: { "©too": ENCODER_TAG } });
-
-// ---------------------------------------------------------------- GPU engine (WebGL2)
-// iPhone-safe frame path. Every decoded frame is copied ONCE into one reused buffer (its raw YUV planes), converted,
-// cleaned, sharpened and resized on the GPU, read back into one reused RGBA buffer and handed to the encoder.
-
-const VS = `#version 300 es
-in vec2 p; out vec2 uv;
-void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
-
-// 0) raw planes → RGB at the working size: YUV matrix + range, the clip's rotation/flip, 4-tap anti-alias when shrinking,
-// and HDR (HLG / PQ, BT.2020) → SDR BT.709 tone mapping. Texture row 0 is the TOP of the picture everywhere.
-const FS_PREP = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D tY, tU, tV;
-uniform int mode, rot, flipX, full, tm;   // mode 0 NV12 · 1 planar YUV · 2 RGBA · 3 BGRA; tm 0 SDR · 1 HLG · 2 PQ
-uniform vec2 kRB, step;
-vec2 srcUV(vec2 d){
-  if (flipX == 1) d.x = 1.0 - d.x;
-  if (rot == 90) return vec2(d.y, 1.0 - d.x);
-  if (rot == 180) return vec2(1.0 - d.x, 1.0 - d.y);
-  if (rot == 270) return vec2(1.0 - d.y, d.x);
-  return d;
-}
-vec3 fetchRGB(vec2 d){
-  vec2 s = srcUV(d);
-  if (mode == 2) return texture(tY, s).rgb;
-  if (mode == 3) return texture(tY, s).bgr;
-  float y = texture(tY, s).r;
-  vec2 c = mode == 0 ? texture(tU, s).rg : vec2(texture(tU, s).r, texture(tV, s).r);
-  if (full == 1) c -= 0.5;
-  else { y = (y - 16.0 / 255.0) * (255.0 / 219.0); c = (c - 128.0 / 255.0) * (255.0 / 224.0); }
-  float kr = kRB.x, kb = kRB.y, kg = 1.0 - kr - kb;
-  float r = y + 2.0 * (1.0 - kr) * c.y, b = y + 2.0 * (1.0 - kb) * c.x;
-  return clamp(vec3(r, (y - kr * r - kb * b) / kg, b), 0.0, 1.0);
-}
-vec3 hlgToLinear(vec3 e){
-  const float a = 0.17883277, b = 0.28466892, c = 0.55991073;
-  vec3 lo = e * e / 3.0, hi = (exp((e - c) / a) + b) / 12.0;
-  return mix(lo, hi, vec3(greaterThanEqual(e, vec3(0.5))));   // (the uniform named "step" hides GLSL's step())
-}
-vec3 pqToNits(vec3 e){
-  const float m1 = 0.1593017578125, m2 = 78.84375, c1 = 0.8359375, c2 = 18.8515625, c3 = 18.6875;
-  vec3 p = pow(max(e, 0.0), vec3(1.0 / m2));
-  return pow(max(p - c1, 0.0) / (c2 - c3 * p), vec3(1.0 / m1)) * 10000.0;
-}
-vec3 toSDR(vec3 e){
-  vec3 nits;
-  if (tm == 1) {   // HLG: scene light → display light for a 1000-nit display (system gamma 1.2)
-    vec3 s = hlgToLinear(e);
-    float ys = max(dot(s, vec3(0.2627, 0.6780, 0.0593)), 1e-6);
-    nits = 1000.0 * pow(ys, 0.2) * s;
-  } else nits = pqToNits(e);
-  vec3 l = nits / 203.0;   // HDR reference white (BT.2408) = SDR white
-  l = mat3(1.6605, -0.1246, -0.0182, -0.5876, 1.1329, -0.1006, -0.0728, -0.0083, 1.1187) * l;   // BT.2020 → BT.709
-  l = max(l, 0.0);
-  float m = max(l.r, max(l.g, l.b)), k = 0.72;
-  if (m > k) { float t = k + (1.0 - k) * (1.0 - exp(-(m - k) / (1.0 - k))); l *= t / m; }   // smooth highlight roll-off
-  return pow(clamp(l, 0.0, 1.0), vec3(1.0 / 2.4));
-}
-void main(){
-  vec3 c;
-  if (step.x == 0.0) c = fetchRGB(uv);
-  else c = 0.25 * (fetchRGB(uv + vec2(-step.x, -step.y)) + fetchRGB(uv + vec2(step.x, -step.y))
-                 + fetchRGB(uv + vec2(-step.x, step.y)) + fetchRGB(uv + vec2(step.x, step.y)));
-  o = vec4(tm > 0 ? toSDR(c) : c, 1.0);
-}`;
-
-// 1) edge-preserving spatial denoise + motion-adaptive temporal smoothing against the previous cleaned frame
-const FS_CLEAN = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D cur, prev; uniform vec2 px; uniform float hasPrev, sigma, tAmt;
-float L(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
-void main(){
-  vec3 c = texture(cur, uv).rgb; float lc = L(c);
-  vec3 acc = c; float wsum = 1.0;
-  const vec2 offs[12] = vec2[12](vec2(1,0),vec2(-1,0),vec2(0,1),vec2(0,-1),vec2(1,1),vec2(-1,1),vec2(1,-1),vec2(-1,-1),vec2(2,0),vec2(-2,0),vec2(0,2),vec2(0,-2));
-  for (int i = 0; i < 12; i++) {
-    vec3 s = texture(cur, uv + offs[i] * px).rgb;
-    float d = L(s) - lc;
-    float g = i < 4 ? 0.85 : (i < 8 ? 0.6 : 0.4);
-    float w = g * exp(-(d * d) / (2.0 * sigma * sigma));
-    acc += s * w; wsum += w;
-  }
-  vec3 sp = acc / wsum;
-  if (hasPrev > 0.5) {
-    vec3 pv = texture(prev, uv).rgb;
-    float d = abs(L(sp) - L(pv));
-    float a = tAmt * exp(-(d * d) / (2.0 * 0.028 * 0.028));
-    sp = mix(sp, pv, a);
-  }
-  o = vec4(sp, 1.0);
-}`;
-
-// 2) contrast-adaptive sharpening limited to the local range (no halos), gentle vibrance
-const FS_FINISH = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D img; uniform vec2 px; uniform float sharp, vib;
-void main(){
-  vec3 c = texture(img, uv).rgb;
-  vec3 n = texture(img, uv + vec2(0, px.y)).rgb, s = texture(img, uv - vec2(0, px.y)).rgb;
-  vec3 e = texture(img, uv + vec2(px.x, 0)).rgb, w = texture(img, uv - vec2(px.x, 0)).rgb;
-  vec3 mn = min(c, min(min(n, s), min(e, w))), mx = max(c, max(max(n, s), max(e, w)));
-  vec3 amp = sqrt(clamp(min(mn, 1.0 - mx) / max(mx, vec3(1e-4)), 0.0, 1.0));
-  vec3 wt = -amp / mix(8.0, 4.0, sharp);
-  vec3 r = (c + wt * (n + s + e + w)) / (1.0 + 4.0 * wt);
-  r = clamp(r, mn - 0.008, mx + 0.008);
-  float l = dot(r, vec3(0.2126, 0.7152, 0.0722));
-  float sat = max(r.r, max(r.g, r.b)) - min(r.r, min(r.g, r.b));
-  r = mix(vec3(l), r, 1.0 + vib * (1.0 - sat));
-  o = vec4(clamp(r, 0.0, 1.0), 1.0);
-}`;
-
-// 3) upscale to the final size: 9-tap Catmull-Rom bicubic, clamped to the 2×2 neighbourhood so edges don't ring
-const FS_SCALE = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D img; uniform vec2 size;
-void main(){
-  vec2 sp = uv * size, t1 = floor(sp - 0.5) + 0.5, f = sp - t1;
-  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
-  vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
-  vec2 w12 = w1 + w2, t0 = (t1 - 1.0) / size, t3 = (t1 + 2.0) / size, t12 = (t1 + w2 / w12) / size;
-  vec3 r = texture(img, vec2(t0.x, t0.y)).rgb * w0.x * w0.y + texture(img, vec2(t12.x, t0.y)).rgb * w12.x * w0.y + texture(img, vec2(t3.x, t0.y)).rgb * w3.x * w0.y
-         + texture(img, vec2(t0.x, t12.y)).rgb * w0.x * w12.y + texture(img, vec2(t12.x, t12.y)).rgb * w12.x * w12.y + texture(img, vec2(t3.x, t12.y)).rgb * w3.x * w12.y
-         + texture(img, vec2(t0.x, t3.y)).rgb * w0.x * w3.y + texture(img, vec2(t12.x, t3.y)).rgb * w12.x * w3.y + texture(img, vec2(t3.x, t3.y)).rgb * w3.x * w3.y;
-  ivec2 b = ivec2(t1 - 0.5), mx = ivec2(size) - 1;
-  vec3 a = texelFetch(img, clamp(b, ivec2(0), mx), 0).rgb, c = texelFetch(img, clamp(b + ivec2(1, 0), ivec2(0), mx), 0).rgb;
-  vec3 d = texelFetch(img, clamp(b + ivec2(0, 1), ivec2(0), mx), 0).rgb, e = texelFetch(img, clamp(b + ivec2(1, 1), ivec2(0), mx), 0).rgb;
-  o = vec4(clamp(r, min(min(a, c), min(d, e)), max(max(a, c), max(d, e))), 1.0);
-}`;
-
-// 4) detail at the FINAL size (after any upscale): two-radius luma unsharp mask. A noise gate leaves flat grain alone,
-// and the result is held to the 3x3 range plus a small overshoot, so edges get crisp without halos or colour fringes.
-const FS_DETAIL = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D img; uniform vec2 px; uniform float amount;
-float L(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
-void main(){
-  vec3 c = texture(img, uv).rgb; float l = L(c);
-  float mn = l, mx = l, b1 = l * 4.0, ws = 4.0;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    if (x == 0 && y == 0) continue;
-    float s = L(texture(img, uv + vec2(x, y) * px).rgb);
-    mn = min(mn, s); mx = max(mx, s);
-    float w = (x == 0 || y == 0) ? 2.0 : 1.0; b1 += s * w; ws += w;
-  }
-  b1 /= ws;
-  float b2 = 0.0;
-  for (int i = 0; i < 8; i++) { float a = float(i) * 0.7853982; b2 += L(texture(img, uv + vec2(cos(a), sin(a)) * 2.5 * px).rgb); }
-  b2 = 0.5 * (b2 / 8.0 + b1);
-  float d1 = l - b1, d2 = l - b2;
-  float gate = smoothstep(0.004, 0.025, abs(d1) + 0.5 * abs(d2));
-  float delta = (d1 + 0.5 * d2) * amount * gate;
-  float room = (delta > 0.0 ? mx - l : l - mn) + 0.02;
-  delta = room * tanh(delta / room);
-  o = vec4(clamp(c + delta, 0.0, 1.0), 1.0);
-}`;
-
-const MATRIX = { bt709: [0.2126, 0.0722], smpte170m: [0.299, 0.114], bt470bg: [0.299, 0.114], "bt2020-ncl": [0.2627, 0.0593] };
-
-// S = display size of the source, P = working size, T = final size
-class Engine {
-  constructor(S, P, T, rotation, flip, { enhance = true, detail = 0, clean = 1 } = {}) {
-    [this.w, this.h] = P; [this.ow, this.oh] = T; this.S = S;
-    this.rot = rotation || 0; this.flip = !!flip; this.enhance = enhance; this.frame = 0; this.tm = 0;
-    this.canvas = document.createElement("canvas");
-    this.canvas.width = this.canvas.height = 1;   // never drawn to: all work happens in off-screen textures
-    const gl = this.gl = this.canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "high-performance" });
-    if (!gl) throw new Error("متصفحك ما يدعم WebGL2، وهو لازم للتحسين ورفع الدقة. طفّ «تحسين ورفع الدقة» وجرّب.");
-    this.lost = false;
-    this.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; });
-    this.prep = this.prog(FS_PREP); this.clean = this.prog(FS_CLEAN); this.finish = this.prog(FS_FINISH); this.scale = this.prog(FS_SCALE);
-    this.detail = detail; if (detail > 0) this.sharpen = this.prog(FS_DETAIL);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    this.fb = gl.createFramebuffer();
-    this.tY = this.tex(); this.tU = this.tex(); this.tV = this.tex(); this.dims = new Map();
-    this.cur = this.target(this.w, this.h);
-    if (enhance) { this.den = [this.target(this.w, this.h), this.target(this.w, this.h)]; this.fin = this.target(this.w, this.h); }
-    this.out = this.ow !== this.w || this.oh !== this.h ? this.target(this.ow, this.oh) : null;
-    this.det = detail > 0 ? this.target(this.ow, this.oh) : null;
-    this.rgba = new Uint8Array(this.ow * this.oh * 4);
-    this.raw = null; this.raw8 = null;
-    const mp = (this.w * this.h) / 1e6;
-    this.sigma = mp < 1 ? 0.075 : 0.06; this.tAmt = 0.62; this.sharp = mp < 1 ? 0.7 : 0.95;
-    // lighter cleaning when a detail pass follows, so real texture survives; `clean` scales it for compressed sources
-    if (detail > 0) { this.sigma *= 0.6 * clean; this.tAmt = Math.min(0.62, 0.4 * clean); }
-    const dispLong = Math.max(S[0], S[1]), workLong = Math.max(this.w, this.h);
-    this.step = dispLong > workLong * 1.05 ? [0.25 / this.w, 0.25 / this.h] : [0, 0];
-  }
-  prog(fs) {
-    const gl = this.gl, p = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
-      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
-      gl.attachShader(p, sh);
-    }
-    gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    p.loc = new Map();
-    return p;
-  }
-  tex() {
-    const gl = this.gl, t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(1));
-    return t;
-  }
-  target(w, h) {
-    const gl = this.gl, t = this.tex();
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    return t;
-  }
-  // upload one plane; storage is (re)allocated only when its size or format changes
-  plane(t, internal, format, w, h, data, rowLen) {
-    const gl = this.gl, key = `${internal}:${w}x${h}`;
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.pixelStorei(gl.UNPACK_ROW_LENGTH, rowLen === w ? 0 : rowLen);
-    if (this.dims.get(t) !== key) { gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.UNSIGNED_BYTE, data); this.dims.set(t, key); }
-    else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, format, gl.UNSIGNED_BYTE, data);
-    gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0);
-  }
-  async upload(sample) {
-    const gl = this.gl, fmt = sample.format || "";
-    const cs = sample.colorSpace || {};
-    this.kRB = MATRIX[cs.matrix] || (cs.primaries === "bt2020" ? MATRIX["bt2020-ncl"] : Math.min(this.S[0], this.S[1]) >= 720 ? MATRIX.bt709 : MATRIX.smpte170m);
-    this.full = cs.fullRange ? 1 : 0;
-    this.tm = cs.transfer === "hlg" ? 1 : cs.transfer === "pq" ? 2 : 0;
-    const yuv = /^I(420|422|444)A?(?:P(10|12))?$/.exec(fmt);
-    if (fmt === "NV12" || yuv || /^(RGB|BGR)[AX]$/.test(fmt)) {
-      try {
-        const size = sample.allocationSize();
-        if (!this.raw || this.raw.byteLength < size) this.raw = new Uint8Array(size);
-        const layout = await sample.copyTo(this.raw);
-        const r = sample.visibleRect, w = r.width, h = r.height;
-        if (fmt === "NV12") {
-          this.mode = 0;
-          this.plane(this.tY, gl.R8, gl.RED, w, h, this.raw.subarray(layout[0].offset), layout[0].stride);
-          this.plane(this.tU, gl.RG8, gl.RG, Math.ceil(w / 2), Math.ceil(h / 2), this.raw.subarray(layout[1].offset), layout[1].stride / 2);
-        } else if (yuv) {
-          this.mode = 1;
-          const cw = yuv[1] === "444" ? w : Math.ceil(w / 2), ch = yuv[1] === "420" ? Math.ceil(h / 2) : h;
-          const dims = [[w, h], [cw, ch], [cw, ch]], textures = [this.tY, this.tU, this.tV];
-          if (!yuv[2]) {
-            for (let k = 0; k < 3; k++) this.plane(textures[k], gl.R8, gl.RED, dims[k][0], dims[k][1], this.raw.subarray(layout[k].offset), layout[k].stride);
-          } else {
-            // 10/12-bit: shrink to 8-bit into a second reused buffer (packed rows)
-            const shift = +yuv[2] - 8, need = w * h + 2 * cw * ch;
-            if (!this.raw8 || this.raw8.length < need) this.raw8 = new Uint8Array(need);
-            let o = 0;
-            for (let k = 0; k < 3; k++) {
-              const [pw, ph] = dims[k], stride = layout[k].stride / 2;
-              const src = new Uint16Array(this.raw.buffer, this.raw.byteOffset + layout[k].offset, stride * (ph - 1) + pw);
-              const start = o;
-              for (let y = 0; y < ph; y++) { const row = y * stride; for (let x = 0; x < pw; x++) this.raw8[o++] = src[row + x] >> shift; }
-              this.plane(textures[k], gl.R8, gl.RED, pw, ph, this.raw8.subarray(start), pw);
-            }
-          }
-        } else {
-          this.mode = fmt.startsWith("BGR") ? 3 : 2; this.tm = 0;
-          this.plane(this.tY, gl.RGBA8, gl.RGBA, w, h, this.raw.subarray(layout[0].offset), layout[0].stride / 4);
-        }
-        return;
-      } catch { /* fall through to the browser's own upload */ }
-    }
-    // unknown layout: let the browser upload the frame (it also maps HDR to the screen's colours itself)
-    gl.bindTexture(gl.TEXTURE_2D, this.tY);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sample.toCanvasImageSource());
-    this.dims.delete(this.tY);
-    this.mode = 2; this.full = 1; this.tm = 0;
-  }
-  pass(program, out, w, h, texs, floats = {}, ints = {}) {
-    const gl = this.gl;
-    gl.useProgram(program);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, out, 0);
-    gl.viewport(0, 0, w, h);
-    const loc = (k) => { if (!program.loc.has(k)) program.loc.set(k, gl.getUniformLocation(program, k)); return program.loc.get(k); };
-    texs.forEach(([name, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(loc(name), i); });
-    for (const [k, v] of Object.entries(floats)) Array.isArray(v) ? gl.uniform2f(loc(k), v[0], v[1]) : gl.uniform1f(loc(k), v);
-    for (const [k, v] of Object.entries(ints)) gl.uniform1i(loc(k), v);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-  // render the uploaded frame into this.rgba (final size, rows top-down)
-  render() {
-    if (this.lost || this.gl.isContextLost()) throw new Error("توقف كرت الشاشة في المتصفح (غالبًا بسبب الذاكرة). سكّر التطبيقات الثانية وجرّب مرة ثانية، أو طفّ «تحسين ورفع الدقة».");
-    const gl = this.gl, i = this.frame % 2, j = 1 - i, hasPrev = this.frame > 0 ? 1 : 0, w = this.w, h = this.h, px = [1 / w, 1 / h];
-    this.pass(this.prep, this.cur, w, h, [["tY", this.tY], ["tU", this.tU], ["tV", this.tV]],
-      { kRB: this.kRB || MATRIX.bt709, step: this.step }, { mode: this.mode, rot: this.rot, flipX: this.flip ? 1 : 0, full: this.full, tm: this.tm });
-    let last = this.cur;
-    if (this.enhance) {
-      this.pass(this.clean, this.den[i], w, h, [["cur", this.cur], ["prev", this.den[j]]], { px, hasPrev, sigma: this.sigma, tAmt: this.tAmt });
-      this.pass(this.finish, this.fin, w, h, [["img", this.den[i]]], { px, sharp: this.sharp, vib: 0.08 });
-      last = this.fin;
-    }
-    if (this.out) { this.pass(this.scale, this.out, this.ow, this.oh, [["img", last]], { size: [w, h] }); last = this.out; }
-    if (this.det) { this.pass(this.sharpen, this.det, this.ow, this.oh, [["img", last]], { px: [1 / this.ow, 1 / this.oh], amount: this.detail }); last = this.det; }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, last, 0);
-    gl.readPixels(0, 0, this.ow, this.oh, gl.RGBA, gl.UNSIGNED_BYTE, this.rgba);
-    this.frame++;
-  }
-  // a VideoSample over the shared RGBA buffer: the encoder copies it during add(), so the buffer is reused safely
-  sample(timestamp, duration) {
-    return new VideoSample(this.rgba, { format: "RGBA", codedWidth: this.ow, codedHeight: this.oh, timestamp, duration, _doNotCopy: true,
-      // tagged so the encoder writes standard SDR video: BT.709, limited (TV) range. Without this the browser marks the
-      // output full-range sRGB, which players and TikTok can read with the wrong levels (washed out or crushed blacks)
-      colorSpace: { primaries: "bt709", transfer: "bt709", matrix: "rgb", fullRange: false } });
-  }
-  dispose() {
-    try { this.gl.getExtension("WEBGL_lose_context")?.loseContext(); } catch {}
-    this.raw = this.raw8 = this.rgba = null;
-  }
-}
-
-// ---------------------------------------------------------------- the routes
-
-// remember a run in progress: if the phone kills the page mid-way, the next visit explains what happened
-const RUN_KEY = "jalaa-run";
-function markRun(v) { try { v ? localStorage.setItem(RUN_KEY, JSON.stringify(v)) : localStorage.removeItem(RUN_KEY); } catch {} }
-let killedNote = "";
-try {
-  const last = JSON.parse(localStorage.getItem(RUN_KEY) || "null");
-  if (last && Date.now() - last.at < 864e5) killedNote = `المرة الماضية انقفلت الصفحة أثناء التجهيز (${last.label}، ${last.size}) لأن ذاكرة الجهاز امتلت. سكّر التطبيقات الثانية وجرّب مرة ثانية${last.enhance ? "، أو طفّ «تحسين ورفع الدقة»" : ""}.`;
-  markRun(null);
-} catch {}
-
-let job = null, cancelRequested = false;
-const canceledError = () => Object.assign(new Error("canceled"), { name: "ConversionCanceledError" });
-const isCancel = (e) => e?.name === "ConversionCanceledError" || cancelRequested;
-const isEncoderRefusal = (e) => /not supported|unsupported|encoder configuration|EncodingError|NotSupportedError|configure|codec/i.test(String(e?.message || e));
-
-function audioOpts(a) {
-  if (a.mode === "aac") return { codec: "aac", numberOfChannels: 2, sampleRate: AUDIO_RATE, quality: new Quality({ bitrate: AUDIO_BITRATE }), forceTranscode: true };
-  if (a.mode === "drop") return { discard: true };
-  return {};
-}
-
-// keep / plain re-encode: Mediabunny's conversion (packets copied untouched when nothing about the picture changes)
-// `audioFallback`: when the browser turns the AAC 48 kHz encode down, stop before anything is written so the caller can
-// copy the original AAC instead of losing the sound
-async function runConversion({ video, audio, sink, onP, audioFallback = false }) {
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const output = new Output({ format: new Mp4OutputFormat({ fastStart: sink.fastStart }), target: sink.target });
-  try {
-    conversion = await Conversion.init({ input, output, tracks: "primary", showWarnings: false, tags: cleanTags(), video, audio });
-    const audioLost = !!info.audio && conversion.discardedTracks.some((d) => d.track.type === "audio");
-    if (audioLost && audioFallback) throw Object.assign(new Error("audio-fallback"), { audioFallback: true });
-    if (!conversion.isValid) throw new Error("ما قدرنا نجهّز هذا الفيديو في متصفحك. جرّب سفاري أو كروم محدّث.");
-    conversion.onProgress = (p) => onP(p);
-    await conversion.execute();
-    return audioLost;
-  } finally { conversion = null; input.dispose?.(); }
-}
-
-// enhance / HDR tone mapping: decode → GPU → encode, one frame at a time with constant memory
-async function runRework({ S, P, T, fps, codec, quality, enhance, detail, clean, audio, sink, onP }) {
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const output = new Output({ format: new Mp4OutputFormat({ fastStart: sink.fastStart }), target: sink.target });
-  output.setMetadataTags(cleanTags());
-  const me = job = { cancelled: false };
-  let eng = null, audioLost = false;
-  try {
-    const vt = await input.getPrimaryVideoTrack();
-    const at = await input.getPrimaryAudioTrack();
-    const rotation = await vt.getRotation();
-    const flip = typeof vt.getFlip === "function" ? await vt.getFlip() : false;
-    const vsrc = new VideoSampleSource({ codec, quality, keyFrameInterval: 2, latencyMode: "quality" });
-    output.addVideoTrack(vsrc, { frameRate: fps });
-    let pumpAudio = null;
-    if (at && audio.mode === "copy") {
-      const asrc = new EncodedAudioPacketSource(await at.getCodec());
-      output.addAudioTrack(asrc);
-      const decoderConfig = await at.getDecoderConfig();
-      pumpAudio = async () => {
-        let first = true;
-        for await (const pkt of new EncodedPacketSink(at).packets()) {
-          if (me.cancelled) return;
-          if (pkt.timestamp < 0) continue;   // encoder priming before 0
-          await asrc.add(pkt, first ? { decoderConfig } : undefined);
-          first = false;
-        }
-      };
-    } else if (at && audio.mode === "aac") {
-      const asrc = new AudioSampleSource({ codec: "aac", quality: new Quality({ bitrate: AUDIO_BITRATE }), transform: { sampleRate: AUDIO_RATE, numberOfChannels: 2 } });
-      output.addAudioTrack(asrc);
-      pumpAudio = async () => {
-        for await (const s of new AudioSampleSink(at).samples()) {
-          try { if (me.cancelled) return; if (s.timestamp >= 0) await asrc.add(s); } finally { s.close(); }
-        }
-      };
-    } else if (at) audioLost = true;
-    await output.start();
-
-    const total = Math.max(1, Math.round(info.duration * fps));
-    const pumpVideo = async () => {
-      eng = new Engine(S, P, T, rotation, flip, { enhance, detail, clean });
-      const add = async (n) => { const s = eng.sample(n / fps, 1 / fps); try { await vsrc.add(s); } finally { s.close(); } };
-      let lastN = -1;
-      for await (const sample of new VideoSampleSink(vt).samples()) {
-        let open = true;
-        try {
-          if (me.cancelled) break;
-          const n = Math.round(sample.timestamp * fps);
-          if (n <= lastN || n < 0) continue;                                // denser than the target rate (e.g. 120 → 60): drop
-          if (lastN >= 0) for (let k = lastN + 1; k < n && k <= lastN + fps; k++) await add(k);   // gaps (VFR): hold the last frame
-          await eng.upload(sample);
-          sample.close(); open = false;                                     // hand the decoder its surface back right away
-          eng.render();
-          await add(n);
-          lastN = n;
-          onP(Math.min(0.98, n / total));
-        } finally { if (open) sample.close(); }
-      }
-    };
-    await Promise.all([pumpVideo(), pumpAudio?.()]);
-    if (me.cancelled) throw canceledError();
-    await output.finalize();
-    return { audioLost };
-  } catch (e) {
-    me.cancelled = true;
-    try { await output.cancel(); } catch {}
-    throw e;
-  } finally {
-    eng?.dispose();
-    input.dispose?.();
-  }
-}
-
-// ---------------------------------------------------------------- run
-
-$("go").addEventListener("click", start);
-$("cancel").addEventListener("click", () => { cancelRequested = true; conversion?.cancel(); if (job) job.cancelled = true; });
-$("save").addEventListener("click", () => result && saveAny(result, $("saveMsg"), true));
-window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
-document.addEventListener("visibilitychange", () => { if (busy && document.visibilityState === "visible") lockScreen(); });
-async function lockScreen() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
-function unlockScreen() { try { wakeLock?.release(); } catch {} wakeLock = null; }
-
-let clock = null;
-function lockUI(on) {
-  $("go").hidden = on; $("cancel").hidden = !on; $("change").disabled = on; $("enh").disabled = on;
-  if (on) { $("prog").hidden = false; }
-}
-
-async function start() {
-  if (!file || !info || !plan || busy) return;
-  const p = plan, s = info;
-  busy = true; cancelRequested = false; hideMsg(); clearResult(); lockUI(true); setStep(2);
-  $("srcVideo").pause();
-  const t0 = performance.now();
-  clearInterval(clock); clock = setInterval(() => { $("elapsed").textContent = `مضى ${fmtTime((performance.now() - t0) / 1000)}`; }, 500);
-  $("elapsed").textContent = "مضى 0:00"; $("left").textContent = "";
-  const label = p.kind === "keep" ? "نحافظ على الصورة ونجهّز الملف" : p.kind === "enhance" ? "نرفع الجودة: تنظيف وتوضيح ورفع دقة" : p.kind === "tonemap" ? "تحويل HDR وترميز" : "ترميز بجودة شبه أصلية";
-  setProgress(0, label, "لا تقفل الشاشة ولا تطلع من الصفحة لين يخلص.");
-  await lockScreen();
-  markRun({ at: Date.now(), label, size: `${p.T[0]}×${p.T[1]}`, enhance: p.kind === "enhance" });
-  const onP = (x) => {
-    const el = (performance.now() - t0) / 1000, left = x > 0.03 ? el / x - el : NaN;
-    setProgress(x, label);
-    $("left").textContent = isFinite(left) ? `متبقي تقريبًا ${fmtTime(left)}` : "";
-  };
-  let sink = null, used = null, audioLost = false;
-  const name = `jalaa-${Date.now()}.mp4`;
-  // a conversion with the planned audio; if the AAC 48 kHz encode is refused, the original AAC is copied as is
-  const convert = async (video) => {
-    const canCopy = p.audio.mode === "aac" && s.audio?.codec === "aac";
-    try { return await runConversion({ video, audio: audioOpts(p.audio), sink, onP, audioFallback: canCopy }); }
-    catch (e) {
-      if (!e?.audioFallback) throw e;
-      sink.abort(); sink = await makeTarget(name);
-      return await runConversion({ video, audio: {}, sink, onP });
-    }
-  };
-  try {
-    if (p.kind === "keep") {
-      sink = await makeTarget(name);
-      audioLost = await convert({});
-      used = { codec: s.codec, how: "copy" };
-    } else {
-      if (!p.enc.length) throw new Error(`جهازك ما يقدر يرمّز فيديو بمقاس ${p.T[0]}×${p.T[1]} في المتصفح.`);
-      const resize = p.T[0] !== p.S[0] || p.T[1] !== p.S[1];
-      for (let k = 0; k < p.enc.length; k++) {
-        const c = p.enc[k], quality = new Quality({ quantizer: c.qp, bitrate: c.bitrate });
-        sink = await makeTarget(name);
-        try {
-          if (p.kind === "encode") {
-            audioLost = await convert({ codec: c.codec, quality, frameRate: p.fps, keyFrameInterval: 2, forceTranscode: true,
-              ...(resize ? { width: p.T[0], height: p.T[1], fit: "fill" } : {}) });
-          } else {
-            audioLost = (await runRework({ S: p.S, P: p.P, T: p.T, fps: p.fps, codec: c.codec, quality, enhance: p.kind === "enhance", detail: p.detail, clean: p.clean, audio: p.audio, sink, onP })).audioLost;
-          }
-          used = c;
-          break;
-        } catch (err) {
-          sink.abort(); sink = null;
-          // an encoder can turn a configuration down a moment after the first frames arrive: try the next one this device has
-          if (isCancel(err) || !isEncoderRefusal(err) || k === p.enc.length - 1) throw err;
-          setProgress(0.01, label, "نجرب ترميز ثاني يدعمه جهازك…");
-        }
-      }
-    }
-    setProgress(0.99, "نتحقق من الملف…", "");
-    const blob = await sink.finish(); sink = null;
-    const outFile = new File([blob], baseName(file.name) + "-jalaa.mp4", { type: "video/mp4" });
-    const check = await verify(outFile);
-    const secs = (performance.now() - t0) / 1000;
-    result = outFile;
-    lastJob = { kind: p.kind, used, secs, check, audioLost };
-    showResult(outFile, check, secs, p, used, audioLost);
-    setProgress(1, "الفيديو جاهز ✓", "احفظه وارفعه على تيك توك.");
-    $("left").textContent = `خلال ${fmtTime(secs)}`;
-    setStep(3);
-  } catch (err) {
-    sink?.abort();
-    if (!isCancel(err)) console.error("[jalaa]", err);
-    if (isCancel(err)) setProgress(0, "أُلغي التجهيز", "ما انحفظ أي ملف ناقص.");
-    else { setProgress(0, "تحتاج مراجعة", ""); showMsg(friendly(err)); }
-  } finally {
-    clearInterval(clock); markRun(null); conversion = null; job = null; busy = false; unlockScreen();
-    lockUI(false); $("go").disabled = !info;
-    if (result) { $("go").hidden = true; }
-  }
-}
-
-function friendly(err) {
-  const m = String(err?.message || err || "");
-  if (/[؀-ۿ]/.test(m)) return m;
-  if (/quota|storage|space/i.test(m)) return "مساحة التخزين في المتصفح ما تكفي. فضّي مساحة في جهازك، أو جرّب مقطع أقصر.";
-  if (isEncoderRefusal(err)) return "جهازك ما قدر يرمّز هذا الفيديو في المتصفح. جرّب كروم أو سفاري محدّث، أو طفّ «تحسين ورفع الدقة».";
-  if (/memory|allocation/i.test(m)) return "الجهاز ما عنده ذاكرة كافية لهذا المقطع. سكّر التطبيقات الثانية وجرّب مرة ثانية.";
-  return `ما قدرنا نكمّل التجهيز (${m.slice(0, 140)}). جرّب مرة ثانية أو متصفح ثاني.`;
-}
-
-// the finished file must open and run as long as the source
-async function verify(f) {
-  const input = new Input({ source: new BlobSource(f), formats: ALL_FORMATS });
-  try {
-    const v = await input.getPrimaryVideoTrack();
-    if (!v) throw new Error("الملف الناتج ما فيه فيديو.");
-    const a = await input.getPrimaryAudioTrack();
-    const [w, h, dur, stats, codec] = await Promise.all([v.getDisplayWidth(), v.getDisplayHeight(), input.computeDuration(), v.computePacketStats(300), v.getCodec()]);
-    if (Math.abs(dur - info.duration) > Math.max(0.5, info.duration * 0.02)) throw new Error(`مدة الناتج (${fmtTime(dur)}) ما تطابق الأصل (${fmtTime(info.duration)}). جرّب مرة ثانية.`);
-    const audio = a ? { codec: await a.getCodec(), sampleRate: await a.getSampleRate().catch(() => 0) } : null;
-    return { w, h, dur, codec, fps: stats.averagePacketRate, bitrate: stats.averageBitrate, audio };
-  } finally { input.dispose?.(); }
-}
-
-// boxes keep the clip's own shape and never grow taller than ~62% of the screen (vertical clips stay centred)
+let srcUrl = null;
 function fitBox(el, w, h) {
   el.style.aspectRatio = `${w} / ${h}`;
   el.style.maxWidth = `min(100%, calc(62vh * ${(w / h).toFixed(4)}))`;
 }
 
-function showResult(f, check, secs, p, used, audioLost) {
-  const keep = p.kind === "keep";
-  $("resultCard").hidden = false;
-  $("resultTitle").textContent = keep ? "الناتج" : "قبل وبعد";
-  $("resultHelp").textContent = keep ? "شغّل الفيديو وتأكد من الصورة والصوت. للزوم: عجلة الماوس، أو إصبعين على الجوال." :
-    "شغّل الفيديو واسحب الخط يمين ويسار عشان تشوف الفرق. للزوم: عجلة الماوس، أو إصبعين على الجوال. دبل كليك يرجّع الحجم.";
-  $("compare").classList.toggle("single", keep);
-  $("keepNote").hidden = !keep;
-  $("keepNote").innerHTML = "<b>الصورة نفسها 100%.</b> ما لمسنا ولا بكسل من صورة الكاميرا. جهّزنا الملف نفسه لتيك توك: الصوت والحاوية والبيانات.";
-  setVideo($("outVideo"), f, "out");
-  loadCompare();
-  fitBox($("compare"), check.w, check.h);
-  const how = keep ? `${CODEC_NAME[check.codec] || check.codec} الأصلي` : `${CODEC_NAME[used.codec] || used.codec} · جودة عالية جدًا`;
-  const facts = [["الدقة", `${check.w} × ${check.h}`, check.w * check.h > info.width * info.height], ["الإطارات", `${fmtFps(check.fps)} FPS`], ["الترميز", how],
-    ["البتريت", `${(check.bitrate / 1e6).toFixed(1)} Mbps`], ["الحجم", fmtSize(f.size)], ["وقت التجهيز", fmtTime(secs)]];
-  $("outFacts").innerHTML = facts.map(([k, v, good]) => `<div class="fact${good ? " good" : ""}"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
-  setWipe(keep ? 0 : 0.5);
-  $("saveCard").hidden = false; $("saveMsg").hidden = true;
-  $("saveHint").textContent = audioLost ? "تنبيه: متصفحك ما قدر يجهّز الصوت، فالناتج بدون صوت." : "الفيديو جاهز. احفظه، وبعدها ارفعه من TikTok Studio.";
-  $("howtoList").innerHTML = howtoSteps().map((t) => `<li>${t}</li>`).join("");
-  ($("saveCard").getBoundingClientRect().top > innerHeight ? $("saveCard") : $("resultCard")).scrollIntoView({ behavior: "smooth", block: "start" });
+async function pick(f) {
+  if (busy) return;
+  const my = ++runId;
+  file = f; info = null; verdict = null; timings = [];
+  clearResult(); clearPreview(); hideMsg(); hideNotice();
+  $("pickCard").hidden = true; $("studio").hidden = false; setStep(2);
+  $("srcName").textContent = f.name || "video";
+  if (srcUrl) URL.revokeObjectURL(srcUrl);
+  srcUrl = URL.createObjectURL(f); $("srcVideo").src = srcUrl;
+  $("facts").innerHTML = ""; $("srcNotes").innerHTML = ""; $("issues").hidden = true;
+  $("tools").hidden = true; $("outLine").hidden = true; $("go").disabled = true; $("previewBtn").disabled = true;
+  $("verdict").className = "verdict";
+  const say = (t, s) => { $("verdict").innerHTML = `<b><span class="spin"></span>${t}</b><small>${s}</small>`; };
+  say("نجهّز محرك الفيديو…", ff?.loaded ? "" : "أول مرة بس: نحمّل المحرك (حوالي 32 MB)، وبعدها يشتغل كل شيء على جهازك.");
+  try {
+    await loadEngine((p, got) => { if (my === runId) say(`نحمّل محرك الفيديو… ${Math.round(p * 100)}%`, `${(got / 1e6).toFixed(1)} من ${(WASM_BYTES / 1e6).toFixed(0)} MB · مرة وحدة بس.`); });
+    await capabilities();
+    if (my !== runId) return;
+    say("نفحص المقطع…", "نقرأ الترميز والدقة والإطارات والألوان والصوت على جهازك.");
+    const s = await probeFile(f);
+    if (my !== runId) return;
+    info = s; verdict = judge(s);
+    if (s.video) {
+      fitBox($("srcBox"), s.video.dispW, s.video.dispH);
+      // smart defaults: clean camera 4K stays as recorded; everything else gets cleaned, harder the more compressed it is
+      opts.enhance = s.compressed || s.belowTop;
+      opts.strength = s.lowBitrate ? "strong" : s.compressed ? "medium" : "light";
+      opts.upscale = false;
+    }
+    renderFacts(s); renderVerdict(); renderTools();
+  } catch (err) {
+    if (my !== runId) return;
+    console.error("[jalaa]", err);
+    $("verdict").className = "verdict bad";
+    $("verdict").innerHTML = `<span class="badge">تحتاج مراجعة</span><b>ما قدرنا نقرأ هذا الملف</b><small>جرّب ملف ثاني أو متصفح محدّث.</small>`;
+    showMsg(friendly(err));
+  }
 }
 
-function howtoSteps() {
-  if (IS_IOS) return [
-    "اضغط «حفظ الفيديو» واختر <b>حفظ في الملفات</b> (أو «حفظ الفيديو» لو تبيه في الصور).",
-    "افتح TikTok Studio في سفاري، ومن زر <b>aA</b> اختر <b>طلب موقع ويب سطح المكتب</b>.",
-    "سجّل دخولك، واختر الملف من «الملفات».",
-    "انشر مباشرة. لا تضيف صوت أو فلتر أو نص داخل تيك توك، لأن أي تعديل هناك يعيد ضغط المقطع.",
+function renderFacts(s) {
+  const v = s.video;
+  if (!v) { $("facts").innerHTML = ""; return; }
+  const facts = [
+    ...(s.device ? [["الجهاز", s.device, false, true]] : []),
+    ["الدقة", `${v.dispW} × ${v.dispH}`, s.lowRes],
+    ["الإطارات", v.fps ? `${fmtFps(v.fps)} FPS` : "—", v.fps > 60.5],
+    ["الترميز", `${codecName(v.codec)} · ${v.bitDepth}-bit`],
+    ["النطاق", v.hdr ? v.hdrLabel : "SDR", false, v.hdr],
+    ["البتريت", `${(s.kbps / 1000).toFixed(1)} Mbps`, s.lowBitrate],
+    ["المدة", fmtTime(s.duration)],
+    ["الحجم", fmtSize(s.size)],
+    ["الصوت", s.audio ? `${codecName(s.audio.codec)}${s.audio.rate ? ` · ${(s.audio.rate / 1000).toFixed(1).replace(/\.0$/, "")} kHz` : ""}` : "بدون صوت"],
   ];
-  if (IS_ANDROID) return [
-    "اضغط «حفظ الفيديو»، والملف ينحفظ في التنزيلات.",
-    "افتح TikTok Studio في كروم، ومن القائمة ⋮ فعّل <b>موقع الكمبيوتر</b>.",
-    "سجّل دخولك واختر الملف من التنزيلات.",
-    "انشر مباشرة بدون صوت أو فلاتر أو نصوص داخل تيك توك.",
+  $("facts").innerHTML = facts.map(([k, val, al, good]) => `<div class="fact${al ? " alert" : good ? " good" : ""}"><span>${k}</span><b>${esc(val)}</b></div>`).join("");
+  const notes = [];
+  if (s.compressed) notes.push(["warn", s.lowRes ? "<b>دقة المقطع قليلة.</b> شغّلنا لك «تحسين الجودة»، وجرّب «الترقية إلى 4K» لو تبي دقة أعلى." :
+    `<b>المقطع مضغوط.</b> البتريت قليل لهذه الدقة (غالبًا منزّل من برنامج ثاني)، فشغّلنا لك «تحسين الجودة» بقوة «${STRENGTH_NAME[opts.strength]}».`]);
+  if (IS_MOBILE && s.duration > 60) notes.push(["warn", "<b>المقطع طويل على الجوال.</b> المعالجة داخل المتصفح تاخذ وقت، فجرّب أول مقطع قصير أو قسّمه لأجزاء."]);
+  if (s.size > 1.5 * 1024 ** 3) notes.push(["warn", "<b>الملف كبير جدًا</b> وممكن ما تكفيه ذاكرة المتصفح. جرّب مقطع أقصر لو وقف الشغل."]);
+  $("srcNotes").innerHTML = notes.map(([c, t]) => `<p class="note ${c}" style="margin:0">${t}</p>`).join("");
+}
+
+function renderVerdict() {
+  const vd = verdict;
+  const fixAll = vd.canProcess && vd.issues.every((i) => i.fixable || i.soft);
+  $("verdict").className = `verdict${vd.ok ? "" : " bad"}`;
+  $("verdict").innerHTML = vd.ok
+    ? `<span class="badge">متوافق مع TikTok</span><b>${info.device ? `مقطع ${esc(info.device)} جاهز` : "مقطعك جاهز"}</b><small>تقدر ترفعه كما هو، أو تحسّنه بالأدوات تحت قبل الحفظ.</small>`
+    : `<span class="badge">غير متوافق كما هو</span><b>${fixAll ? "لا تشيل هم: جلاء Max يصلحه" : "يحتاج تعديل قبل المتابعة"}</b><small>${fixAll ? "نصلح المشاكل تلقائيًا أثناء التصدير." : "بعض المشاكل لازم تنحل أول."}</small>`;
+  $("issues").innerHTML = vd.issues.map((i) => `<li><span>${i.reason}</span><span><b>الحل:</b> ${i.fix}</span></li>`).join("");
+  $("issues").hidden = !vd.issues.length;
+}
+
+function renderTools() {
+  if (!info?.video) return;
+  const v = info.video, lock = busy, blocked = !verdict.canProcess;
+  $("tools").hidden = false;
+  $("tEnh").checked = opts.enhance; $("tUp").checked = opts.upscale; $("tLight").checked = opts.lighter;
+  $("tEnh").disabled = $("tUp").disabled = $("tLight").disabled = lock;
+  $("toolEnh").classList.toggle("on", opts.enhance); $("toolUp").classList.toggle("on", opts.upscale); $("toolLight").classList.toggle("on", opts.lighter);
+  document.querySelectorAll("#strength button").forEach((b) => { b.setAttribute("aria-checked", String(b.dataset.strength === opts.strength)); b.disabled = lock || !opts.enhance; });
+  const suggested = info.lowBitrate ? "strong" : info.compressed ? "medium" : "light";
+  $("enhHint").hidden = !opts.enhance;
+  $("enhHint").innerHTML = `<svg class="i"><use href="#i-info"/></svg><span>${opts.strength === suggested ? "هذي القوة اللي ننصح فيها لمقطعك." : `ننصح بـ«${STRENGTH_NAME[suggested]}» لمقطعك. القوي ينظّف أكثر بس ممكن ينعّم التفاصيل الدقيقة.`}</span>`;
+  const up = targetSize(info, { ...opts, upscale: true });
+  $("upHint").hidden = !opts.upscale;
+  $("upHint").innerHTML = `<svg class="i"><use href="#i-4k"/></svg><span>${up.scaled === "up" ? `الناتج: <b>${up.w}×${up.h}</b> بدل <b>${v.dispW}×${v.dispH}</b>` : "مقطعك 4K أصلًا، فما نكبّره أكثر."}</span>`;
+  const keep = canKeep(info, opts), t = targetSize(info, opts), fps = v.fps ? fmtFps(Math.min(60, v.fps)) : "?";
+  $("maxHint").innerHTML = `<svg class="i"><use href="#i-film"/></svg><span>${keep ? "بدون أدوات: نحافظ على صورتك كما هي بدون أي إعادة ضغط." : "الناتج المتوقع:"} <b>${t.w}×${t.h} · ${fps} FPS · ${v.hdr ? (keep ? v.hdrLabel : "HDR إن أمكن") : "SDR"}</b></span>`;
+  const codecTxt = keep ? `${codecName(v.codec)} الأصلي` : v.hdr ? "HEVC 10-bit أو H.264" : "H.264";
+  $("outLine").innerHTML = `الناتج: <b>${codecTxt} · ${t.w}×${t.h} · ${fps} FPS · ${info.audio ? "AAC" : "بدون صوت"}</b>`;
+  $("outLine").hidden = false;
+  $("go").disabled = lock || blocked;
+  $("previewBtn").disabled = lock || blocked || keep;
+  $("previewBtn").title = keep ? "بدون أدوات ما فيه فرق تشوفه: الصورة تبقى كما هي." : "";
+}
+
+$("tEnh").addEventListener("change", () => { opts.enhance = $("tEnh").checked; changed(); });
+$("tUp").addEventListener("change", () => { opts.upscale = $("tUp").checked; changed(); });
+$("tLight").addEventListener("change", () => { opts.lighter = $("tLight").checked; renderTools(); });
+document.querySelectorAll("#strength button").forEach((b) => b.addEventListener("click", () => { if (!busy) { opts.strength = b.dataset.strength; changed(); } }));
+function changed() {
+  renderTools();
+  if (cmpMode === "preview") { clearPreview(); showNotice("غيّرت الإعدادات. اضغط «عاين ثواني قبل التصدير» عشان تشوف الفرق الجديد."); }
+}
+
+// ================================================================ progress
+
+const RUN_LABEL = { load: "تحميل المحرك", before: "عيّنة «قبل»", after: "عيّنة «بعد»", keep: "حفظ الصورة كما هي", enhance: "التحسين", encode: "الترميز", write: "كتابة MP4", lighter: "نسخة أخف" };
+let runSteps = [];
+function setRunSteps(keys) { runSteps = keys.map((k) => ({ key: k, state: "todo" })); drawRunSteps(); }
+function markRun(key, state = "doing") {
+  let hit = false;
+  for (const s of runSteps) { if (s.key === key) { s.state = state; hit = true; } else if (!hit && s.state === "doing") s.state = "done"; }
+  drawRunSteps();
+}
+function drawRunSteps() { $("runsteps").innerHTML = runSteps.map((s) => `<li class="${s.state}">${RUN_LABEL[s.key]}</li>`).join(""); }
+
+let clock = null, t0 = 0, curP = 0;
+function startClock() {
+  t0 = performance.now(); curP = 0;
+  clearInterval(clock);
+  clock = setInterval(() => {
+    const el = (performance.now() - t0) / 1000;
+    $("elapsed").textContent = `مضى ${fmtTime(el)}`;
+    const left = curP > 0.03 ? el / curP - el : NaN;
+    $("left").textContent = isFinite(left) ? `متبقي تقريبًا ${fmtTime(left)}` : "";
+  }, 500);
+  $("elapsed").textContent = "مضى 0:00"; $("left").textContent = "";
+}
+function setProgress(p, stage, text) {
+  curP = p;
+  $("bar").style.width = `${(p * 100).toFixed(1)}%`;
+  $("pct").textContent = `${Math.round(p * 100)}%`;
+  if (stage) $("stage").textContent = stage;
+  if (text !== undefined) $("status").textContent = text;
+}
+
+function lockUI(on) {
+  busy = on;
+  $("go").hidden = on; $("previewBtn").hidden = on; $("cancel").hidden = !on; $("change").disabled = on; $("keepOpen").hidden = on;
+  if (on) $("prog").hidden = false;
+  renderTools();
+}
+async function lockScreen() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
+function unlockScreen() { try { wakeLock?.release(); } catch {} wakeLock = null; }
+window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+document.addEventListener("visibilitychange", () => { if (busy && document.visibilityState === "visible") lockScreen(); });
+
+// a crash on a phone (out of memory) reloads the page: say so next time instead of starting silently
+const RUN_KEY = "jalaa-run";
+function rememberRun(v) { try { v ? localStorage.setItem(RUN_KEY, JSON.stringify(v)) : localStorage.removeItem(RUN_KEY); } catch {} }
+try {
+  const last = JSON.parse(localStorage.getItem(RUN_KEY) || "null");
+  if (last && Date.now() - last.at < 864e5) $("pickCard").insertAdjacentHTML("beforeend", `<p class="note warn" style="margin:12px 0 0"><b>المرة الماضية انقفلت الصفحة أثناء التجهيز</b> (${esc(last.label)}، ${esc(last.size)})، غالبًا لأن ذاكرة الجهاز امتلت. سكّر التطبيقات الثانية وجرّب مرة ثانية${last.upscale ? "، أو طفّ «الترقية إلى 4K»" : ""}، أو جرّب مقطع أقصر.</p>`);
+  rememberRun(null);
+} catch {}
+
+// ================================================================ preview and export
+
+$("previewBtn").addEventListener("click", doPreview);
+$("go").addEventListener("click", doExport);
+$("cancel").addEventListener("click", cancel);
+
+async function doPreview() {
+  if (!info || busy) return;
+  const my = ++runId;
+  hideMsg(); hideNotice(); clearPreview();
+  lockUI(true); startClock(); setRunSteps(ff?.loaded ? ["before", "after"] : ["load", "before", "after"]);
+  setProgress(0, "نجهّز المعاينة…", "عيّنة قصيرة بنفس إعداداتك عشان تشوف الفرق قبل التصدير الكامل.");
+  try {
+    await loadEngine(); await capabilities();
+    const t = performance.now();
+    const p = await previewClip(file, info, opts, { onStage: (k) => markRun(k), onProgress: (x) => setProgress(x) });
+    if (my !== runId) return;
+    markRun("after", "done");
+    timings.push(`preview ${((performance.now() - t) / 1000).toFixed(1)}s`);
+    setProgress(1, "المعاينة جاهزة ✓", "اسحب الخط على الفيديو يمين ويسار.");
+    showPreview(p);
+  } catch (err) {
+    if (my !== runId) return;
+    console.error("[jalaa]", err);
+    setProgress(0, "تحتاج مراجعة", ""); showMsg(friendly(err));
+  } finally {
+    if (my === runId) { clearInterval(clock); lockUI(false); }
+  }
+}
+
+async function doExport() {
+  if (!info || busy || !verdict.canProcess) return;
+  const my = ++runId;
+  hideMsg(); hideNotice(); clearResult();
+  const keep = canKeep(info, opts), t = targetSize(info, opts);
+  const label = keep ? "نحافظ على صورتك ونجهّز الملف" : opts.enhance ? `نحسّن الجودة (${STRENGTH_NAME[opts.strength]})${opts.upscale ? " ونرفعها إلى 4K" : ""}` : opts.upscale ? "نرفع الدقة إلى 4K" : "ترميز جلاء Max بجودة عالية";
+  const keys = [...(ff?.loaded ? [] : ["load"]), ...(keep ? ["keep"] : [...(opts.enhance || opts.upscale ? ["enhance"] : []), "encode"]), "write", ...(opts.lighter ? ["lighter"] : [])];
+  lockUI(true); startClock(); setRunSteps(keys);
+  setProgress(0, label, "لا تقفل الشاشة ولا تطلع من الصفحة لين يخلص.");
+  $("srcVideo").pause();
+  await lockScreen();
+  rememberRun({ at: Date.now(), label, size: `${t.w}×${t.h}`, upscale: opts.upscale });
+  try {
+    await loadEngine(); await capabilities();
+    const tStart = performance.now();
+    const res = await exportClip(file, info, opts, "max", {
+      onStage: (k) => {
+        if (k === "encode") { for (const s of runSteps) { if (s.key === "load") s.state = "done"; if (s.key === "enhance" || s.key === "encode") s.state = "doing"; } drawRunSteps(); }
+        else markRun(k);
+      },
+      onProgress: (x) => setProgress(x),
+    });
+    if (my !== runId) return;
+    for (const s of runSteps) if (s.key !== "lighter") s.state = "done";
+    drawRunSteps();
+    const secs = (performance.now() - tStart) / 1000;
+    timings.push(`export ${secs.toFixed(1)}s`);
+    const outFile = new File([res.blob], `${baseName(file.name)}-jalaa-max.mp4`, { type: "video/mp4" });
+    result = { file: outFile, ...res, secs };
+    lastJob = { opts: { ...opts }, chain: res.chain, used: res.used || (res.kept ? "copy" : null), secs, out: res.outInfo };
+
+    if (opts.lighter) {
+      markRun("lighter");
+      setProgress(0, "نصنع النسخة الأخف…");
+      const t1 = performance.now();
+      const lr = await exportClip(file, info, opts, "lighter", { onProgress: (x) => setProgress(x) });
+      if (my !== runId) return;
+      timings.push(`lighter ${((performance.now() - t1) / 1000).toFixed(1)}s`);
+      lighterOut = lr.size >= info.size ? { rejected: true, size: lr.size }
+        : { file: new File([lr.blob], `${baseName(file.name)}-jalaa-light.mp4`, { type: "video/mp4" }), size: lr.size };
+      markRun("lighter", "done");
+    }
+    await unmountFile();
+    setProgress(1, "الفيديو جاهز ✓", "احفظه، وبعدها ارفعه على تيك توك.");
+    showResult();
+    setStep(3);
+  } catch (err) {
+    if (my !== runId) return;
+    console.error("[jalaa]", err);
+    setProgress(0, "تحتاج مراجعة", ""); showMsg(friendly(err));
+  } finally {
+    if (my === runId) { clearInterval(clock); rememberRun(null); unlockScreen(); lockUI(false); if (result) $("go").hidden = $("previewBtn").hidden = true; }
+  }
+}
+
+function cancel() {
+  runId++;
+  hardStop();
+  clearInterval(clock); rememberRun(null); unlockScreen();
+  setProgress(0, "أُلغيت العملية", "ما انحفظ أي ملف ناقص، وتقدر تبدأ من جديد.");
+  lockUI(false);
+  $("prog").hidden = true;
+  showNotice("أُلغيت العملية. ما انحفظ شيء، وتقدر تبدأ من جديد.");
+}
+
+function friendly(err) {
+  const m = String(err?.message || err || ""), all = m + " " + (err?.detail || "");
+  if (/[؀-ۿ]/.test(m)) return m;
+  if (/memory|OOM|allocation|Aborted\(\)/i.test(all)) return "خلصت ذاكرة المتصفح. جرّب مقطع أقصر، أو طفّ «الترقية إلى 4K»، أو سكّر التبويبات والتطبيقات الثانية.";
+  if (/engine-load|fetch|import|wasm|network|Failed to load/i.test(m)) return "ما قدرنا نحمّل محرك الفيديو. تأكد من الإنترنت لأول تحميل، وحدّث المتصفح، وجرّب مرة ثانية.";
+  if (m === "encode-failed" || m === "preview-failed") return "وقف الترميز. جرّب قوة تحسين أخف، أو طفّ الترقية، أو جرّب مقطع أقصر. وإذا تكرر انسخ تقرير التجهيز.";
+  if (/quota|storage|space/i.test(m)) return "مساحة التخزين ما تكفي. فضّي مساحة في جهازك أو جرّب مقطع أقصر.";
+  return `صار خطأ غير متوقع (${m.slice(0, 120)}). جرّب مرة ثانية أو متصفح ثاني.`;
+}
+
+// ================================================================ result
+
+function showResult() {
+  const r = result, o = r.outInfo, v = info.video;
+  $("saveCard").hidden = false; $("saveMsg").hidden = true;
+  $("saveHint").textContent = r.kept ? "صورة الكاميرا نفسها، وملف MP4 نظيف جاهز لتيك توك. احفظه وارفعه." : "الفيديو جاهز. احفظه، وبعدها ارفعه من TikTok Studio.";
+  const delta = r.size / info.size;
+  const facts = [
+    ["الدقة", `${o.width} × ${o.height}`, o.upscaled], ["الإطارات", o.fps ? `${fmtFps(o.fps)} FPS` : "—"],
+    ["الترميز", r.kept ? `${codecName(o.codec)} الأصلي` : codecName(o.codec)], ["النطاق", o.hdr, false, o.hdr !== "SDR" && o.hdr !== "8-bit"],
+    ["الصوت", o.audio], ["الحجم", `${fmtSize(r.size)} (${delta >= 1 ? "+" : "−"}${Math.round(Math.abs(delta - 1) * 100)}%)`], ["وقت التجهيز", fmtTime(r.secs)],
+    ["التحسين", r.kept || !opts.enhance ? "بدون" : STRENGTH_NAME[opts.strength]],
   ];
-  return [
-    "اضغط «حفظ الفيديو»، والملف ينحفظ في التنزيلات.",
-    "اضغط «فتح TikTok Studio» وسجّل دخولك.",
-    "اسحب الملف لصفحة الرفع.",
-    "انشر مباشرة بدون صوت أو فلاتر أو نصوص داخل تيك توك، وخلّ الجمهور «الجميع».",
-  ];
+  $("outFacts").innerHTML = facts.map(([k, val, good, good2]) => `<div class="fact${good || good2 ? " good" : ""}"><span>${k}</span><b>${esc(val)}</b></div>`).join("");
+  $("outNotes").innerHTML = v.hdr && o.codec !== "hevc" && !r.kept
+    ? `<p class="note warn" style="margin:0"><b>ما قدرنا نحافظ على HDR في هذا الجهاز</b>، فصدّرنا نسخة 8-bit. ممكن الألوان تختلف شوي. طفّ الأدوات لو تبي ألوان HDR الأصلية كما هي.</p>` : "";
+  $("keepNote").hidden = !r.kept;
+  $("keepNote").innerHTML = "<b>الصورة نفسها 100%.</b> ما لمسنا ولا بكسل من صورة الكاميرا. جهّزنا الملف نفسه لتيك توك: الحاوية والصوت والبيانات.";
+  // the live comparison: the original against the finished file, both in step; the result carries the sound
+  loadCompare(srcUrl, r.file, { title: r.kept ? "الناتج" : "قبل وبعد", badge: "الفيديو كامل", single: r.kept, aLabel: "الأصل", bLabel: "جلاء",
+    help: r.kept ? "شغّل الفيديو وتأكد من الصورة والصوت. للزوم: عجلة الماوس، أو إصبعين على الجوال." :
+      "شغّل الفيديو واسحب الخط يمين ويسار عشان تشوف الفرق. للزوم: عجلة الماوس، أو إصبعين على الجوال. دبل كليك يرجّع الحجم.", sound: true });
+  cmpMode = "result";
+  if (lighterOut) {
+    $("lightBox").innerHTML = lighterOut.rejected
+      ? `<p class="note warn" style="margin:12px 0 0"><b>رفضنا النسخة الأخف.</b> حجمها ${fmtSize(lighterOut.size)} وما كانت أصغر من الأصل (${fmtSize(info.size)})، فحذفناها. مقطعك مضغوط زين أصلًا.</p>`
+      : `<div class="extra-file"><div><b>النسخة الأخف</b><small>${fmtSize(lighterOut.size)} · أصغر بـ ${Math.round((1 - lighterOut.size / info.size) * 100)}% من الأصل</small></div><button class="btn sm" id="saveLight"><svg class="i"><use href="#i-save"/></svg>حفظ</button></div>`;
+    $("saveLight")?.addEventListener("click", () => saveAny(lighterOut.file, $("saveMsg"), true));
+  } else $("lightBox").innerHTML = "";
+  ($("saveCard").getBoundingClientRect().top > innerHeight ? $("saveCard") : $("cmpCard")).scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function clearResult() {
-  result = null; lastJob = null;
-  $("resultCard").hidden = true; $("saveCard").hidden = true; $("coverCard").hidden = true; $("saveMsg").hidden = true;
-  vA.pause(); vB.pause();
-  setVideo($("outVideo"), null, "out");
-  vA.removeAttribute("src"); vA.load();
+  result = null; lighterOut = null; lastJob = null;
+  $("saveCard").hidden = true; $("coverCard").hidden = true; $("saveMsg").hidden = true; $("lightBox").innerHTML = "";
+  $("outFacts").innerHTML = ""; $("outNotes").innerHTML = ""; $("keepNote").hidden = true;
+  if (cmpMode === "result") closeCompare();
   $("coverVideo").removeAttribute("src"); $("coverVideo").load();
+  if (info) setStep(2);
+}
+function clearPreview() { if (cmpMode === "preview") closeCompare(); }
+
+$("save").addEventListener("click", () => result && saveAny(result.file, $("saveMsg"), true));
+$("closeResult").addEventListener("click", async () => {
+  if (busy) return;
+  clearResult();
+  await unmountFile();
+  $("go").hidden = $("previewBtn").hidden = false; renderTools();
+  $("prog").hidden = true;
+  showNotice("أغلقنا النتيجة وحذفنا الملف المؤقت من ذاكرة المتصفح. ملفك الأصلي ما تغيّر.");
+});
+
+function showPreview(p) {
+  loadCompare(p.before, p.after, { title: "معاينة قبل وبعد", badge: `عيّنة ${p.len.toFixed(1)} ثانية`, single: false, aLabel: "قبل", bLabel: "بعد",
+    help: `عيّنة صامتة من الثانية ${p.start.toFixed(1)} بنفس إعداداتك الحالية. اسحب الخط يمين ويسار، وللزوم: عجلة الماوس أو إصبعين.`, sound: false, loop: true });
+  cmpMode = "preview";
+  if (lastJob === null) lastJob = { preview: p.chain };
+  $("cmpCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ---------------------------------------------------------------- live before / after: both videos play in step, the line wipes
-const vA = $("cmpSrc"), vB = $("outVideo"), cmpPlay = $("cmpPlay"), cmpSeek = $("cmpSeek"), cmpTime = $("cmpTime"), cmpMute = $("cmpMute");
-const icon = (btn, name) => { btn.querySelector("use").setAttribute("href", `#i-${name}`); };
-function loadCompare() {
-  resetZoom();
-  vA.src = srcUrl;                         // the original (muted); the result (vB) carries the sound
-  vB.muted = false; icon(cmpMute, "vol");
-  cmpSeek.value = 0; icon(cmpPlay, "play");
+// ================================================================ before / after: both videos play in step, the line wipes
+
+const vA = $("cmpA"), vB = $("cmpB"), cmpPlay = $("cmpPlay"), cmpSeek = $("cmpSeek"), cmpTime = $("cmpTime"), cmpMute = $("cmpMute"), cmp = $("compare");
+let cmpMode = null, cmpUrls = [];
+const setIcon = (btn, name) => btn.querySelector("use").setAttribute("href", `#i-${name}`);
+function urlOf(x) { if (typeof x === "string") return x; const u = URL.createObjectURL(x); cmpUrls.push(u); return u; }
+function closeCompare() {
+  vA.pause(); vB.pause();
+  vA.removeAttribute("src"); vA.load(); vB.removeAttribute("src"); vB.load();
+  cmpUrls.forEach((u) => URL.revokeObjectURL(u)); cmpUrls = [];
+  $("cmpCard").hidden = true; cmpMode = null;
+}
+function loadCompare(a, b, o) {
+  closeCompare();
+  $("cmpCard").hidden = false;
+  $("cmpTitle").textContent = o.title; $("cmpBadge").textContent = o.badge; $("cmpHelp").textContent = o.help;
+  $("tagA").textContent = o.aLabel; $("tagB").textContent = o.bLabel;
+  cmp.classList.toggle("single", !!o.single);
+  vA.loop = vB.loop = !!o.loop;
+  vB.muted = !o.sound; cmpMute.hidden = !o.sound; setIcon(cmpMute, "vol");
+  resetZoom(); setWipe(o.single ? 0 : 0.5);
+  vA.src = urlOf(a); vB.src = urlOf(b);
+  cmpSeek.value = 0; setIcon(cmpPlay, "play");
+  // an original the browser cannot play (e.g. HEVC on some PCs) leaves just the result on screen
+  vA.onerror = () => { if (cmpMode === "result") { cmp.classList.add("single"); setWipe(0); } };
   vB.addEventListener("loadedmetadata", () => {
-    const t = Math.min(vB.duration * 0.4, Math.max(0, vB.duration - 0.2));
+    if (vB.videoWidth) fitBox(cmp, vB.videoWidth, vB.videoHeight);
+    const t = o.loop ? 0 : Math.min(vB.duration * 0.4, Math.max(0, vB.duration - 0.2));
     vB.currentTime = t; vA.currentTime = t; showTime();
+    if (o.loop) { vB.play().then(() => vA.play()).catch(() => {}); }
   }, { once: true });
 }
 function showTime() {
@@ -1360,7 +1289,6 @@ function showTime() {
   if (d) cmpSeek.value = Math.round((t / d) * 1000);
   cmpTime.textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
 }
-// keep the original locked to the result: nudge its speed for small drifts, jump for big ones
 function follow() {
   if (vB.paused) return;
   const drift = vB.currentTime - vA.currentTime;
@@ -1375,27 +1303,22 @@ cmpPlay.addEventListener("click", async () => {
     vA.currentTime = vB.currentTime;
     try { await vB.play(); } catch { return; }
     vA.play().catch(() => {});
-  } else { vB.pause(); }
+  } else vB.pause();
 });
-vB.addEventListener("play", () => { icon(cmpPlay, "pause"); requestAnimationFrame(follow); });
-vB.addEventListener("pause", () => { icon(cmpPlay, "play"); vA.pause(); vA.playbackRate = 1; vA.currentTime = vB.currentTime; showTime(); });
-vB.addEventListener("ended", () => { icon(cmpPlay, "play"); vA.pause(); });
-vB.addEventListener("seeked", () => { if (vB.paused) { vA.currentTime = vB.currentTime; showTime(); } });
-cmpSeek.addEventListener("input", () => {
-  const t = (cmpSeek.value / 1000) * (vB.duration || 0);
-  vB.currentTime = t; vA.currentTime = t; showTime();
-});
-cmpMute.addEventListener("click", () => { vB.muted = !vB.muted; icon(cmpMute, vB.muted ? "mute" : "vol"); });
+vB.addEventListener("play", () => { setIcon(cmpPlay, "pause"); vA.play().catch(() => {}); requestAnimationFrame(follow); });
+vB.addEventListener("pause", () => { setIcon(cmpPlay, "play"); vA.pause(); vA.playbackRate = 1; vA.currentTime = vB.currentTime; showTime(); });
+vB.addEventListener("ended", () => { setIcon(cmpPlay, "play"); vA.pause(); });
+vB.addEventListener("seeked", () => { if (vB.paused) { vA.currentTime = vB.currentTime; showTime(); } else if (vB.loop) vA.currentTime = vB.currentTime; });
+cmpSeek.addEventListener("input", () => { const t = (cmpSeek.value / 1000) * (vB.duration || 0); vB.currentTime = t; vA.currentTime = t; showTime(); });
+cmpMute.addEventListener("click", () => { vB.muted = !vB.muted; setIcon(cmpMute, vB.muted ? "mute" : "vol"); });
 
-// both videos share one zoom/pan transform; the line stays where the finger is and the clip follows it
-const cmp = $("compare");
 let wipeF = 0.5, zoom = 1, panX = 0, panY = 0;
 function applyView() {
   const W = cmp.clientWidth || 1, H = cmp.clientHeight || 1;
   panX = Math.min(0, Math.max(W - W * zoom, panX)); panY = Math.min(0, Math.max(H - H * zoom, panY));
   const t = zoom === 1 ? "" : `translate(${panX}px, ${panY}px) scale(${zoom})`;
   vA.style.transform = t; vB.style.transform = t;
-  const local = Math.min(1, Math.max(0, (wipeF * W - panX) / (W * zoom)));   // the line in the videos' own box
+  const local = Math.min(1, Math.max(0, (wipeF * W - panX) / (W * zoom)));
   vB.style.clipPath = local <= 0 ? "" : `inset(0 0 0 ${local * 100}%)`;
   $("cmpLine").style.left = `${wipeF * 100}%`; $("cmpKnob").style.left = `${wipeF * 100}%`;
   $("zoomTag").hidden = zoom === 1; $("zoomTag").textContent = `${Math.round(zoom * 100)}%`;
@@ -1412,12 +1335,7 @@ function zoomAt(z, cx, cy) {
 function resetZoom() { zoom = 1; panX = 0; panY = 0; applyView(); }
 const ptrs = new Map(); let pinch = null, panning = null;
 const localXY = (e) => { const r = cmp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
-cmp.addEventListener("wheel", (e) => {
-  if (!vB.src) return;
-  e.preventDefault();
-  const [x, y] = localXY(e);
-  zoomAt(zoom * Math.pow(1.0018, -e.deltaY), x, y);
-}, { passive: false });
+cmp.addEventListener("wheel", (e) => { if (!vB.src) return; e.preventDefault(); const [x, y] = localXY(e); zoomAt(zoom * Math.pow(1.0018, -e.deltaY), x, y); }, { passive: false });
 cmp.addEventListener("dblclick", resetZoom);
 cmp.addEventListener("contextmenu", (e) => { if (zoom > 1) e.preventDefault(); });
 cmp.addEventListener("pointerdown", (e) => {
@@ -1428,7 +1346,6 @@ cmp.addEventListener("pointerdown", (e) => {
     pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: zoom, cx: (a[0] + b[0]) / 2 - r.left, cy: (a[1] + b[1]) / 2 - r.top, px: panX, py: panY };
     return;
   }
-  // right / middle button, Shift, or the single-video view: pan the zoomed picture; otherwise move the line
   if (zoom > 1 && (e.button === 1 || e.button === 2 || e.shiftKey || single())) { panning = { x: e.clientX, y: e.clientY, px: panX, py: panY }; return; }
   const [x, , r] = localXY(e); setWipe(x / r.width);
 });
@@ -1452,7 +1369,7 @@ cmp.addEventListener("pointerup", endPtr); cmp.addEventListener("pointercancel",
 $("cmpFit").addEventListener("click", resetZoom);
 window.addEventListener("resize", applyView);
 
-// ---------------------------------------------------------------- save: share sheet on phones ("Save Video" puts it in Photos), download elsewhere
+// ================================================================ save: share sheet on phones ("Save Video" puts it in Photos), download elsewhere
 
 async function saveAny(f, msgEl, isVideo) {
   msgEl.hidden = false;
@@ -1473,7 +1390,7 @@ $("coverBtn").addEventListener("click", () => {
   if (!result) return;
   $("coverCard").hidden = false;
   if (coverUrl) URL.revokeObjectURL(coverUrl);
-  coverUrl = URL.createObjectURL(result); cv.src = coverUrl;
+  coverUrl = URL.createObjectURL(result.file); cv.src = coverUrl;
   cv.addEventListener("loadedmetadata", () => { cr.max = String(Math.max(0.05, cv.duration - 0.05)); cr.value = String(Math.min(1, cv.duration / 2)); seekCover(+cr.value); }, { once: true });
   $("coverCard").scrollIntoView({ behavior: "smooth", block: "center" });
 });
@@ -1482,7 +1399,7 @@ function seekCover(t) {
   $("coverTime").textContent = `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 }
 cr.addEventListener("input", () => seekCover(+cr.value));
-const frameStep = () => 1 / Math.max(1, lastJob?.check?.fps || info?.fps || 30);
+const frameStep = () => 1 / Math.max(1, Math.min(60, info?.video?.fps || 30));
 $("coverPrev").addEventListener("click", () => seekCover(+cr.value - frameStep()));
 $("coverNext").addEventListener("click", () => seekCover(+cr.value + frameStep()));
 $("coverSave").addEventListener("click", () => {
@@ -1494,38 +1411,70 @@ $("coverSave").addEventListener("click", () => {
 
 // a short report (no file name, no personal data) to send with a support question
 $("reportBtn").addEventListener("click", async () => {
-  const r = { app: ENCODER_TAG, at: new Date().toISOString(), ua: navigator.userAgent, mobile: IS_MOBILE,
-    source: info && { codec: info.codec, size: `${info.width}x${info.height}`, fps: +info.fps.toFixed(3), cfr: info.cfr, mbps: +(info.bitrate / 1e6).toFixed(2), hdr: info.hdr ? info.hdrKind : false,
-      duration: +info.duration.toFixed(2), bytes: info.size, audio: info.audio, device: info.device || null, compressed: info.compressed },
-    plan: plan && { kind: plan.kind, out: `${plan.T[0]}x${plan.T[1]}`, work: `${plan.P[0]}x${plan.P[1]}`, fps: plan.fps, audio: plan.audio.mode, encoders: plan.enc.map((e) => e.codec) },
-    result: lastJob && { used: lastJob.used, secs: +lastJob.secs.toFixed(1), out: lastJob.check && { codec: lastJob.check.codec, size: `${lastJob.check.w}x${lastJob.check.h}`, fps: +(lastJob.check.fps || 0).toFixed(2), mbps: +((lastJob.check.bitrate || 0) / 1e6).toFixed(2), audio: lastJob.check.audio }, audioLost: lastJob.audioLost } };
+  const v = info?.video;
+  const r = { app: ENCODER_TAG, at: new Date().toISOString(), ua: navigator.userAgent, mobile: IS_MOBILE, engine: { caps },
+    source: info && { container: info.container, codec: v?.codec, size: v && `${v.dispW}x${v.dispH}`, rotation: v?.rotation, fps: v?.fps, bitDepth: v?.bitDepth, hdr: v?.hdrLabel,
+      mbps: +(info.kbps / 1000).toFixed(2), duration: +info.duration.toFixed(2), bytes: info.size, audio: info.audio, device: info.device || null, compressed: info.compressed },
+    options: { ...opts }, verdict: verdict && { ok: verdict.ok, issues: verdict.issues.map((i) => i.reason) },
+    job: lastJob, result: result && { bytes: result.size, kept: result.kept, out: result.outInfo }, lighter: lighterOut && { bytes: lighterOut.size, rejected: !!lighterOut.rejected }, timings };
   const text = JSON.stringify(r, null, 2);
   const sm = $("saveMsg"); sm.hidden = false;
   try { await navigator.clipboard.writeText(text); sm.textContent = "نسخنا التقرير. الصقه في رسالتك للدعم."; }
   catch { sm.textContent = "ما قدرنا ننسخ التقرير تلقائيًا في هذا المتصفح."; }
 });
 
-// ---------------------------------------------------------------- helpers
+// ================================================================ upload to TikTok
 
-function setProgress(p, stage, text) {
-  $("bar").style.width = `${(p * 100).toFixed(1)}%`;
-  $("pct").textContent = `${Math.round(p * 100)}%`;
-  if (stage) $("stage").textContent = stage;
-  if (text !== undefined) $("status").textContent = text;
+const UPLOAD_COMMON = [
+  "في شاشة النشر خلّ الجمهور <b>«الجميع» (Everyone)</b> عشان يظهر المقطع للكل.",
+  "<b>لا تضيف أصوات أو مؤثرات أو فلاتر داخل تيك توك</b>؛ أي تعديل هناك يعيد معالجة الفيديو ويضعف الجودة. اكتب الوصف والهاشتاقات بس، وبعدها انشر.",
+];
+const UPLOAD_STEPS = {
+  iphone: [
+    "صدّر مقطعك من جلاء، واضغط <b>«حفظ الفيديو»</b> واختر <b>حفظ في الملفات</b> (أو «حفظ الفيديو» لو تبيه في الصور).",
+    "افتح <b>Safari</b> وروح لـ TikTok Studio من الزر تحت، وسجّل دخولك.",
+    "اضغط زر <b>«aA»</b> في شريط العنوان، واختر <b>«طلب موقع ويب سطح المكتب»</b>.",
+    "اضغط «اختيار فيديو»، واختر الملف من <b>مكتبة الصور</b> أو <b>«تصفّح»</b> للملفات.",
+    ...UPLOAD_COMMON,
+  ],
+  android: [
+    "صدّر مقطعك من جلاء واضغط <b>«حفظ الفيديو»</b>؛ ينحفظ في مجلد <b>«التنزيلات»</b>.",
+    "افتح <b>Chrome</b> وروح لـ TikTok Studio من الزر تحت، وسجّل دخولك.",
+    "افتح قائمة النقاط الثلاث (⋮) وفعّل <b>«موقع للكمبيوتر»</b>.",
+    "اضغط «اختيار فيديو» واختر الملف من «التنزيلات» أو «الملفات».",
+    ...UPLOAD_COMMON,
+  ],
+  pc: [
+    "صدّر مقطعك من جلاء واضغط <b>«حفظ الفيديو»</b>؛ ينحفظ في مجلد التنزيلات.",
+    "افتح TikTok Studio من الزر تحت في أي متصفح حديث، وسجّل دخولك.",
+    "اسحب الملف لصفحة الرفع، أو اضغط «اختيار فيديو».",
+    "انتظر لين يخلص الرفع وتظهر المعاينة قبل ما تنشر.",
+    ...UPLOAD_COMMON,
+  ],
+};
+let upTab = IS_IOS ? "iphone" : IS_ANDROID ? "android" : "pc";
+function drawUpload() {
+  document.querySelectorAll("#upTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === upTab)));
+  $("upSteps").innerHTML = UPLOAD_STEPS[upTab].map((t) => `<li><span>${t}</span></li>`).join("");
 }
+document.querySelectorAll("#upTabs button").forEach((b) => b.addEventListener("click", () => { upTab = b.dataset.tab; drawUpload(); }));
+drawUpload();
+
+// ================================================================ helpers
+
 function showMsg(t) { const m = $("msg"); m.textContent = t; m.hidden = false; }
 function hideMsg() { $("msg").hidden = true; }
+function showNotice(t) { const m = $("notice"); m.textContent = t; m.hidden = false; }
+function hideNotice() { $("notice").hidden = true; }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-function baseName(n) { return (n || "video").replace(/\.[^.]+$/, ""); }
-function fmtTime(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function baseName(n) { return (n || "video").replace(/\.[^.]+$/, "").replace(/[^\p{L}\p{N}_-]+/gu, "-").slice(0, 40) || "video"; }
+function fmtTime(s) { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
 function fmtSize(b) { return b > 1e9 ? (b / 1e9).toFixed(2) + " GB" : (b / 1e6).toFixed(1) + " MB"; }
 function fmtFps(f) { return Math.abs(f - Math.round(f)) < 0.02 ? String(Math.round(f)) : f.toFixed(2); }
 
-if (killedNote) { queueMicrotask(() => { $("pickCard").insertAdjacentHTML("beforeend", `<p class="note warn" style="margin:12px 0 0">${esc(killedNote)}</p>`); }); }
-
 // local test hook: #test=<file> loads test/<file> beside the page and exposes the pipeline for automated checks
 if (location.hash.startsWith("#test")) {
-  window.__jalaa = { pick, start, refreshPlan, Engine, get info(){ return info; }, get plan() { return plan; }, get result() { return result; }, get busy() { return busy; }, get job() { return lastJob; } };
+  window.__jalaa = { pick, doExport, doPreview, opts, renderTools, get info() { return info; }, get verdict() { return verdict; }, get result() { return result; }, get lighter() { return lighterOut; }, get busy() { return busy; }, get job() { return lastJob; } };
   const name = location.hash.split("=")[1];
   if (name) fetch(`test/${name}`).then((r) => r.ok ? r.blob() : null).then((b) => b && pick(new File([b], name, { type: "video/mp4" })));
 }
